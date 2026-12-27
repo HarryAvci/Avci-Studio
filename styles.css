@@ -1,0 +1,5069 @@
+/* Avci Studio — website styling. Start with :root for brand colours. */
+:root {
+  --navy:#002147;
+  --ink:#171717;
+  --muted:#656565;
+  --line:#dcdedc;
+  --paper:#fff;
+  --image:#e9e9e5;
+  --image-alt:#efefec;
+  --gutter:clamp(22px,5.15vw,96px);
+  --serif:"Times New Roman",Times,serif;
+  --sans:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.5 var(--serif);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--navy);outline-offset:5px}
+img{max-width:100%;display:block}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-weight:400;line-height:1.02;color:var(--navy);letter-spacing:-.035em}
+button:disabled{cursor:not-allowed;opacity:.6}
+.wrap{max-width:1600px;width:100%;margin-inline:auto;padding-inline:var(--gutter)}
+.eyebrow,.label{font:10px/1.3 var(--sans);font-weight:500;letter-spacing:.13em;text-transform:uppercase}
+.rule{border-top:1px solid var(--line)}
+.screenreader{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-48px;z-index:100;background:var(--navy);color:white;padding:10px}
+.skip:focus{top:12px}
+
+/* Header */
+header{position:sticky;top:0;z-index:30;background:#fff;transition:box-shadow .25s;border-bottom:1px solid #eee}
+header.scrolled{box-shadow:0 6px 20px #00214707}
+.navigation{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:block;flex:none;width:183px}
+.brand img{width:100%;height:auto;object-fit:contain}
+.navlinks{display:flex;align-items:center;gap:clamp(22px,3.2vw,50px)}
+.navlinks a{font-size:18px;color:var(--navy);position:relative;padding-block:7px}
+.navlinks a:after,.text-link:after{content:"";height:1px;position:absolute;bottom:1px;left:0;right:0;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .28s}
+.navlinks a:hover:after,.navlinks a:focus-visible:after,.text-link:hover:after,.text-link:focus-visible:after{transform:scaleX(1);transform-origin:left}
+.navlinks .contact-link{font-style:italic}
+.menu-toggle{display:none;border:0;background:transparent;color:var(--navy);padding:8px 0}
+.menu-dash{display:inline-block;width:20px;height:11px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:.93fr 1.07fr;align-items:center;gap:clamp(36px,5.2vw,92px);padding-block:clamp(45px,6vw,100px) clamp(45px,5vw,78px)}
+.hero-copy{padding-block:12px;position:relative;z-index:1}
+.hero-kicker{color:var(--navy);margin-bottom:clamp(22px,3.5vw,45px)}
+.hero h1{font-size:clamp(66px,7.6vw,132px);line-height:.88;letter-spacing:-.058em;margin:0 0 38px;max-width:9ch}
+.hero h1 em{display:block;font-weight:400;letter-spacing:-.06em}
+.hero-sub{color:#545454;max-width:30ch;font-size:clamp(18px,2vw,23px);line-height:1.36}
+.hero-actions{display:flex;align-items:center;margin-top:32px;gap:22px}
+.text-link{display:inline-flex;gap:14px;align-items:center;position:relative;color:var(--navy);font-size:18px;padding-bottom:5px;border-bottom:1px solid currentColor;width:max-content}
+.text-link:after{bottom:-1px;height:2px}
+.link-arrow{font:15px/1 var(--sans);transition:transform .25s;display:inline-block}
+.text-link:hover .link-arrow{transform:translate(3px,-2px)}
+.hero-figure{width:100%}
+.hero-figure figcaption,.media-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;font:10px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#727472;margin-top:12px}
+.media{position:relative;isolation:isolate;background:var(--image);overflow:hidden;display:grid;place-items:center;min-width:0;aspect-ratio:var(--ratio, 4/3)}
+.media:before,.media:after{content:"";position:absolute;width:12px;height:12px;opacity:.7;pointer-events:none}
+.media:before{top:16px;left:16px;border-left:1px solid #979c9c;border-top:1px solid #979c9c}
+.media:after{right:16px;bottom:16px;border-right:1px solid #979c9c;border-bottom:1px solid #979c9c}
+.media.has-image:before,.media.has-image:after{display:none}
+.media > img,.media > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.project:hover .media > img{transform:scale(1.035)}
+.placeholder{color:#6e7474;text-align:center;display:flex;align-items:center;flex-direction:column;gap:8px;padding:14px}
+.placeholder span:first-child{font-size:15px;color:#626867;font-style:italic}
+.placeholder span:last-child{font:9px/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase}
+.media.has-image .placeholder{display:none}
+.hero-media{--ratio:5/4;background:#002147 url('assets/photos/web-hero-preview.jpg') center/cover no-repeat}
+
+/* Intro */
+.section{padding-block:clamp(58px,7.7vw,118px)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:22px;margin-bottom:clamp(28px,4vw,58px)}
+.section-head h2,.services h2,.contact h2{font-size:clamp(45px,5.65vw,86px)}
+.section-head p{color:var(--muted);font-size:17px;max-width:28ch}
+
+/* Editorial portfolio reel. Each slide is an image pair with its own composition. */
+.work-head{align-items:end}
+.reel-controls{display:flex;align-items:center;gap:10px;flex:none}
+.reel-count{font:12px/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.09em;color:var(--muted);margin-right:11px;white-space:nowrap}
+.reel-arrow{width:45px;height:45px;border:1px solid #c9cecf;background:#fff;border-radius:50%;color:var(--navy);display:grid;place-items:center;font-size:23px;line-height:1;transition:background .23s,color .23s,border-color .23s,transform .23s}
+.reel-arrow:not(:disabled):hover{background:var(--navy);color:#fff;border-color:var(--navy);transform:translateY(-1px)}
+.reel-arrow:disabled{opacity:.35}
+.reel-tabs{display:flex;align-items:center;gap:clamp(18px,2.5vw,38px);border-bottom:1px solid var(--line);margin-bottom:27px;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
+.reel-tabs::-webkit-scrollbar,.portfolio-track::-webkit-scrollbar{display:none}
+.reel-tab{position:relative;border:0;background:transparent;color:#737575;font:17px/1.2 var(--serif);white-space:nowrap;padding:0 0 13px}
+.reel-tab::after{content:"";position:absolute;bottom:0;height:2px;left:0;right:0;background:var(--navy);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.reel-tab[aria-pressed="true"],.reel-tab:hover{color:var(--navy)}
+.reel-tab[aria-pressed="true"]::after{transform:scaleX(1)}
+.reel-tab:focus-visible{outline-offset:-1px}
+.portfolio-track{--peek:clamp(45px,7.8vw,120px);--slide-gap:clamp(22px,3vw,48px);display:flex;gap:var(--slide-gap);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:none;padding-bottom:8px;scroll-behavior:smooth}
+.portfolio-track::after{content:"";flex:0 0 max(0px,calc(var(--peek) - var(--slide-gap)))}
+.portfolio-track:focus-visible{outline-offset:6px}
+.portfolio-slide{flex:0 0 calc(100% - var(--peek));min-width:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;gap:20px}
+.slide-visual{display:grid;grid-template-columns:1.85fr 1fr;gap:clamp(13px,2vw,29px);align-items:start}
+.slide-main{--ratio:7/5;background:#e3e4e1}
+.slide-detail{--ratio:4/5;background:#ededeb;margin-top:clamp(22px,5vw,68px)}
+.slide-reverse .slide-visual{grid-template-columns:1fr 1.85fr}
+.slide-reverse .slide-main{grid-column:2;grid-row:1;background:#e6e7e4}
+.slide-reverse .slide-detail{grid-column:1;grid-row:1;margin-top:clamp(20px,4.5vw,64px);background:#ebebea}
+.slide-cinematic .slide-main{--ratio:16/10;background:#e1e3df}
+.slide-cinematic .slide-detail{--ratio:4/5;background:#ebebe8}
+.slide-caption{display:flex;justify-content:space-between;gap:18px;align-items:baseline;padding-bottom:12px}
+.slide-caption h3{font-size:clamp(31px,4.15vw,58px);line-height:1.04}
+.slide-caption p{font-size:18px;line-height:1.4;color:var(--muted);text-align:right}
+.slide-visual .media:hover>img{transform:scale(1.035)}
+.reel-bottom{margin-top:17px;display:flex;align-items:center;gap:15px}
+.reel-progress{height:1px;background:var(--line);flex:1;position:relative;overflow:hidden}
+.reel-progress span{position:absolute;left:0;top:0;height:1px;background:var(--navy);width:20%;transform:translateX(0);transition:transform .35s ease}
+.reel-hint{font:10px/1.3 var(--sans);letter-spacing:.085em;text-transform:uppercase;color:#6a6f70;white-space:nowrap}
+
+/* Services */
+.services{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(38px,8vw,136px);align-items:start}
+.services .lead{margin-top:19px;color:var(--muted);font-size:21px;max-width:25ch}
+.service-list{border-top:1px solid var(--line)}
+.service{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;padding:27px 0 30px;border-bottom:1px solid var(--line)}
+.service h3{font-size:clamp(28px,3.2vw,46px)}
+.service p{margin-top:8px;max-width:40ch;font-size:18px;color:#555;line-height:1.43}
+.enquire{border:1px solid var(--line);padding:13px 15px;color:var(--navy);background:white;font:16px/1 var(--serif);white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.enquire:hover{color:white;background:var(--navy);border-color:var(--navy)}
+
+/* Founder: photo-led profile and verifiable credentials. */
+.studio{background:var(--navy);color:#fff}
+.studio-inner{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(45px,8vw,130px);align-items:center;padding-block:clamp(65px,8vw,122px)}
+.founder-figure{width:100%;max-width:485px}
+.founder-media{--ratio:4/5;background:#dedfdd}
+.founder-figure figcaption{display:flex;justify-content:space-between;gap:15px;margin-top:12px;color:#d0d7e0;font:10px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.studio h2{font-size:clamp(56px,7.1vw,105px);color:#fff;line-height:.94;letter-spacing:-.048em;margin-bottom:23px}
+.studio .eyebrow{color:#c3cfdf;margin-bottom:19px}
+.studio .studio-text{font-size:clamp(19px,1.8vw,24px);line-height:1.42;color:#f5f6f7;max-width:38ch}
+.credentials{margin-top:clamp(26px,3.8vw,49px);border-top:1px solid #ffffff40}
+.credential{display:grid;grid-template-columns:.68fr 1.32fr;gap:20px;padding:15px 0;border-bottom:1px solid #ffffff40;align-items:baseline}
+.credential dt{font:10px/1.4 var(--sans);letter-spacing:.095em;text-transform:uppercase;color:#b6c6dc}
+.credential dd{margin:0;font-size:18px;line-height:1.3;color:white}
+.linkedin-strip{display:grid;grid-template-columns:1fr auto;gap:35px;align-items:center;padding-block:clamp(35px,4.8vw,68px)}
+.linkedin-strip h2{font-size:clamp(32px,4.1vw,59px);line-height:1.04}
+.linkedin-strip .text-link{font-size:20px}
+.linkedin-strip .text-link:focus-visible{outline-offset:5px}
+.linkedin-strip .linkedin-detail{display:flex;align-items:center;gap:13px}
+.linkedin-name{color:var(--muted);font-size:17px;margin-top:7px}
+
+/* Enquiries */
+.contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(36px,8vw,130px);align-items:start}
+.contact .lead{color:var(--muted);font-size:22px;margin-top:18px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:19px 20px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.full{grid-column:1/-1}
+label{font-size:16px;color:var(--ink)}
+input,select,textarea{width:100%;background:#fff;border:1px solid #d0d3d2;border-radius:0;color:var(--ink);padding:12px 13px;min-height:48px;font-size:17px}
+textarea{min-height:120px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:#939d9d}
+.submit{border:1px solid var(--navy);background:var(--navy);color:#fff;padding:15px 25px;font-size:18px;transition:background .2s,color .2s}
+.submit:hover{background:white;color:var(--navy)}
+.form-footer{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.note{font-size:14px;color:#727272;line-height:1.4}
+.draft{display:none;border-top:1px solid var(--line);padding-top:17px}
+.draft.visible{display:block}
+.draft textarea{margin-top:8px;min-height:150px}
+.copy-btn{margin-top:10px;border:1px solid var(--navy);background:white;color:var(--navy);padding:10px 16px;font-size:16px}
+.copy-state{font-size:14px;padding-left:10px;color:var(--muted)}
+footer{border-top:1px solid var(--line)}
+.footer-inner{display:grid;grid-template-columns:1fr 1fr auto;gap:26px;align-items:center;padding-block:32px}
+.footer-inner .brand{width:154px}
+.footer-location{font-style:italic;color:var(--navy);font-size:16px}
+.footer-right{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:22px;font-size:15px;color:var(--muted)}
+.footer-right a:hover{color:var(--navy);text-decoration:underline}
+
+/* Responsive editorial layouts */
+@media(max-width:1000px){
+ .hero{gap:38px}
+ .hero h1{font-size:clamp(64px,8.6vw,102px);margin-bottom:26px}
+ .navigation{height:76px}.brand{width:168px}
+ .section-head h2,.services h2,.contact h2{font-size:clamp(43px,6.3vw,70px)}
+ .services,.contact{gap:43px}
+}
+@media(max-width:760px){
+ :root{--gutter:24px}
+ html{scroll-padding-top:88px}
+ .navigation{height:72px;gap:18px}
+ .brand{width:163px}
+ .menu-toggle{display:flex;gap:10px;align-items:center;font-size:17px}
+ .navlinks{display:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:absolute;left:0;right:0;top:71px;background:#fff;padding:22px var(--gutter) 25px;align-items:flex-start;flex-direction:column;gap:12px}
+ .navlinks.open{display:flex}
+ .navlinks a{font-size:21px}
+ .hero{grid-template-columns:1fr;padding-block:38px 29px;gap:29px}
+ .hero-copy{padding:0}
+ .hero-kicker{margin-bottom:22px}
+ .hero h1{font-size:clamp(56px,12vw,93px);margin-bottom:20px;max-width:none}
+ .hero-sub{font-size:20px}
+ .hero-actions{margin-top:23px}
+ .hero-media{--ratio:16/10}
+ .hero-figure figcaption{margin-top:10px}
+       .section{padding-block:52px}
+ .section-head{margin-bottom:28px;align-items:start;flex-direction:column;gap:13px}
+ .section-head h2,.services h2,.contact h2{font-size:clamp(44px,8vw,62px)}
+ .section-head p{font-size:17px}
+ .work-head{flex-direction:row;align-items:center;gap:12px}
+ .reel-arrow{width:40px;height:40px;font-size:21px}
+ .reel-count{margin-right:2px;font-size:11px}
+ .reel-tabs{margin-bottom:20px;gap:24px}
+ .reel-tab{font-size:16px;padding-bottom:11px}
+ .portfolio-track{--peek:clamp(28px,7vw,48px);--slide-gap:18px;padding-bottom:0}
+ .portfolio-slide{gap:14px}
+ .slide-visual{gap:11px;grid-template-columns:1.65fr 1fr}
+ .slide-reverse .slide-visual{grid-template-columns:1fr 1.65fr}
+ .slide-detail,.slide-reverse .slide-detail{margin-top:22px}
+ .slide-caption{flex-direction:column;align-items:flex-start;gap:5px;padding-bottom:7px}
+ .slide-caption h3{font-size:clamp(30px,6vw,42px)}
+ .slide-caption p{text-align:left;font-size:17px}
+ .reel-bottom{margin-top:15px}
+ .work-head h2{font-size:clamp(40px,7.2vw,62px)}
+
+ .services,.contact{grid-template-columns:1fr;gap:30px}
+ .services .lead,.contact .lead{font-size:20px;margin-top:12px}
+ .service{padding:21px 0 23px;gap:14px}
+ .service h3{font-size:29px}
+ .service p{font-size:17px}
+ .enquire{padding:11px 10px;font-size:15px}
+ .studio-inner{grid-template-columns:1fr;gap:34px;padding-block:55px}
+ .founder-figure{max-width:420px;width:100%}
+ .studio h2{font-size:clamp(59px,12vw,78px);margin-bottom:21px}
+ .studio .studio-text{font-size:21px;max-width:34ch}
+ .studio .eyebrow{margin-bottom:13px}
+ .credentials{margin-top:27px}
+ .credential{gap:15px}
+ .credential dd{font-size:17px}
+ .linkedin-strip{grid-template-columns:1fr;gap:21px;padding-block:38px}
+ .linkedin-strip .text-link{font-size:18px}
+
+ .footer-inner{grid-template-columns:1fr;gap:13px;align-items:start;padding-block:25px}
+ .footer-right{justify-content:flex-start;gap:18px}
+}
+@media(max-width:430px){
+ :root{--gutter:20px}
+ .hero h1{font-size:clamp(54px,13vw,65px)}
+ .work-head h2{font-size:38px}
+ .reel-controls{gap:7px}
+ .reel-arrow{width:36px;height:36px;font-size:20px}
+ .reel-count{font-size:10px;margin-right:1px}
+ .slide-visual,.slide-reverse .slide-visual{grid-template-columns:1fr 87px;gap:10px;align-items:end}
+ .slide-main,.slide-reverse .slide-main{grid-column:1;grid-row:1;--ratio:5/4}
+ .slide-detail,.slide-reverse .slide-detail{grid-column:2;grid-row:1;--ratio:4/5;margin-top:0}
+ .slide-detail .placeholder{padding:7px;gap:4px}
+ .slide-detail .placeholder span:first-child{font-size:12px}
+ .slide-detail .placeholder span:last-child{font-size:7px}
+ .slide-visual .media:before,.slide-visual .media:after{width:8px;height:8px;top:auto;left:auto}
+ .slide-visual .media:before{top:10px;left:10px}.slide-visual .media:after{right:10px;bottom:10px}
+ .reel-hint{font-size:9px;letter-spacing:.055em}
+ .credential{grid-template-columns:1fr;gap:5px}
+
+ form{grid-template-columns:1fr}
+ .service{align-items:start}
+ .enquire{margin-top:3px}
+ .form-footer{align-items:flex-start;flex-direction:column;gap:10px}
+}
+@keyframes settle{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+ .hero-copy{animation:settle .7s ease-out both}
+ .hero-figure{animation:settle .8s .07s ease-out both}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Social links and expandable booking terms */
+.social-links{display:flex;flex-direction:column;gap:14px;align-items:flex-start;min-width:min(100%,255px)}
+.social-links .social-link{width:100%;display:flex;justify-content:space-between;align-items:center;gap:28px;line-height:1.4}
+.social-link small{display:block;font:12px/1.4 var(--sans);color:var(--muted);margin-top:2px;letter-spacing:.025em}
+.terms-details{scroll-margin-top:12px}
+.terms-details summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:clamp(27px,4vw,46px);cursor:pointer;list-style:none;color:var(--navy)}
+.terms-details summary::-webkit-details-marker{display:none}
+.terms-details summary:focus-visible{outline:2px solid var(--navy);outline-offset:5px}
+.terms-summary-title{font-size:clamp(32px,4vw,54px);letter-spacing:-.035em;line-height:1.05}
+.terms-summary-action{display:flex;align-items:center;gap:13px;font-size:16px;white-space:nowrap}
+.terms-toggle-icon{display:block;position:relative;border:1px solid #bcc3c8;border-radius:50%;width:34px;height:34px;flex:none}
+.terms-toggle-icon:before,.terms-toggle-icon:after{content:"";position:absolute;top:50%;left:50%;width:12px;height:1px;background:currentColor;transform:translate(-50%,-50%);transition:transform .2s}
+.terms-toggle-icon:after{transform:translate(-50%,-50%) rotate(90deg)}
+.terms-details[open] .terms-toggle-icon:after{transform:translate(-50%,-50%) rotate(0)}
+.terms-hide,.terms-details[open] .terms-show{display:none}
+.terms-details[open] .terms-hide{display:inline}
+.terms-layout{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.5fr);gap:clamp(34px,6vw,108px);padding-block:clamp(30px,5vw,72px)}
+.terms-index{align-self:start;position:sticky;top:110px;max-height:calc(100vh - 145px);overflow:auto;padding:2px 8px 5px 0}
+.terms-index .eyebrow{color:var(--muted);margin-bottom:16px}
+.terms-index ol{margin:0;padding-left:22px;color:var(--muted);font-size:14px;line-height:1.35}
+.terms-index li{padding:0 0 10px 2px}
+.terms-index a{color:var(--navy)}
+.terms-index a:hover{text-decoration:underline;text-underline-offset:3px}
+.terms-agreement-link{display:block;margin-top:8px;font-size:16px}
+.terms-body{max-width:760px}
+.terms-clause{padding:0 0 30px;margin-bottom:30px;border-bottom:1px solid var(--line);scroll-margin-top:20px}
+.terms-clause h3,.terms-agreement h3{font-size:clamp(25px,2.5vw,35px);line-height:1.16;display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.clause-no{font:12px/1.3 var(--sans);font-variant-numeric:tabular-nums;color:var(--muted);letter-spacing:.08em;flex:none;margin-right:2px}
+.terms-clause p,.terms-agreement p{font-size:17px;line-height:1.62;color:#353535}
+.terms-clause p+p{margin-top:13px}
+.terms-agreement{background:#f0f1ef;padding:clamp(23px,3vw,39px);scroll-margin-top:20px}
+.terms-agreement p{color:var(--navy);font-weight:bold}
+.footer-inner{grid-template-columns:minmax(130px,.7fr) minmax(140px,.6fr) minmax(0,1.7fr)}
+.footer-right{gap:13px 20px}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px 20px}
+.footer-meta{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px 20px;width:100%;font-size:14px}
+@media(max-width:760px){
+ .social-links{min-width:0;max-width:360px;width:100%;gap:16px}
+ .terms-layout{grid-template-columns:1fr;gap:28px;padding-block:26px 38px}
+ .terms-index{position:static;max-height:none;border-bottom:1px solid var(--line);padding:0 0 20px}
+ .terms-index ol{columns:2;column-gap:24px;font-size:14px}
+ .terms-index li{break-inside:avoid}
+ .terms-clause{padding-bottom:23px;margin-bottom:23px}
+ .terms-clause p,.terms-agreement p{font-size:16px;line-height:1.6}
+ .terms-summary-title{font-size:clamp(30px,7vw,42px)}
+ .terms-summary-action{font-size:14px;gap:8px}
+ .terms-toggle-icon{width:30px;height:30px}
+ .footer-inner{grid-template-columns:1fr}
+ .footer-links,.footer-meta{justify-content:flex-start}
+}
+@media(max-width:430px){
+ .terms-details summary{gap:10px}
+ .terms-summary-title{font-size:30px;max-width:10ch}
+ .terms-index ol{columns:1}
+ .terms-clause h3{font-size:25px;gap:10px}
+}
+
+
+/* Final cross-device polish */
+html{scrollbar-gutter:stable}
+body{overflow-wrap:break-word}
+.hero-copy,.hero-figure,.services>*,.contact>*,.studio-inner>*{min-width:0}
+.hero h1{overflow-wrap:normal}
+.brand:focus-visible{outline-offset:2px}
+.menu-toggle{min-height:44px}
+.navlinks a:focus-visible,.text-link:focus-visible{outline-offset:4px}
+.reel-tabs{scroll-behavior:auto;overscroll-behavior-inline:contain}
+.reel-tab{min-height:42px;display:flex;align-items:center;padding:6px 0 13px}
+.portfolio-track{position:relative}
+.reel-ready .slide-caption{transition:opacity .22s ease}
+.reel-ready .portfolio-slide:not(.is-active) .slide-caption{opacity:0}
+.portfolio-track.is-dragging{scroll-snap-type:none;scroll-behavior:auto!important;user-select:none;cursor:grabbing}
+@media(pointer:fine){.portfolio-track{cursor:grab}.portfolio-track.is-dragging{cursor:grabbing}}
+.reel-arrow{flex-shrink:0;touch-action:manipulation}
+.placeholder{max-width:100%;overflow-wrap:normal}
+.placeholder span:first-child{font-size:15px}
+.media:before,.media:after{opacity:.45}
+.hero-media,.slide-main,.slide-detail,.founder-media{border:1px solid #00214707}
+.hero-actions .text-link{padding:7px 0}
+.note a{text-decoration:underline;text-underline-offset:3px}
+.form-footer .note{max-width:32ch}
+.field input,.field textarea,.field select{font-size:17px}
+.footer-links a,.footer-meta a{padding-block:4px}
+.terms-details summary:focus-visible{outline-offset:2px}
+.terms-index a{display:inline-block;padding-block:2px}
+.terms-clause h3{overflow-wrap:normal}
+@media(max-width:760px){
+  html{scrollbar-gutter:auto}
+  .navlinks{max-height:calc(100dvh - 72px);overflow-y:auto}
+  .reel-tab{min-height:42px;padding:4px 0 12px}
+  .hero-figure{margin-top:3px}
+  .reel-controls{gap:8px}
+  .reel-arrow{width:42px;height:42px}
+  .slide-detail .placeholder{padding:8px}
+  .slide-detail .placeholder span:first-child{font-size:12px}
+  .slide-detail .placeholder span:last-child{font-size:8px}
+}
+@media(max-width:430px){
+  .work-head{gap:8px;align-items:center}
+  .work-head h2{font-size:clamp(29px,8.9vw,38px);letter-spacing:-.04em;white-space:nowrap}
+  .reel-controls{gap:6px}
+  .reel-arrow{width:38px;height:38px}
+  .reel-count{font-size:10px;margin-right:0}
+  .portfolio-slide .slide-caption h3{font-size:30px}
+  .slide-detail .placeholder{padding:5px}
+  .slide-detail .placeholder span:first-child{font-size:12px}
+  .slide-detail .placeholder span:last-child{font-size:7px}
+  .terms-summary-title{max-width:none;white-space:normal;font-size:clamp(26px,7.5vw,32px)}
+  .terms-summary-action{font-size:13px}
+  .terms-index ol{columns:1}
+}
+@media(max-width:350px){
+  .work-head{flex-wrap:wrap;justify-content:space-between;row-gap:10px}
+  .work-head h2{font-size:33px;width:100%}
+  .reel-controls{margin-left:auto}
+  .hero h1{font-size:clamp(43px,16vw,54px)}
+  .slide-visual,.slide-reverse .slide-visual{grid-template-columns:minmax(0,1fr) 72px}
+  .studio h2{font-size:52px}
+  .reel-hint{font-size:8px}
+  .terms-summary-title{font-size:27px}
+  .terms-summary-action{gap:7px}
+  .terms-toggle-icon{width:28px;height:28px}
+}
+
+
+/* Keep all category names readable on compact phones instead of clipped at the edges. */
+.portfolio-track:focus-visible{outline:2px solid var(--navy);outline-offset:4px}
+main:focus,section[tabindex="-1"]:focus{outline:none}
+.reel-hint .hint-touch{display:none}
+@media(pointer:coarse){.reel-hint .hint-desktop{display:none}.reel-hint .hint-touch{display:inline}}
+@media(max-width:430px){
+  .reel-tabs{gap:5px;justify-content:space-between}
+  .reel-tab{font-size:clamp(12.5px,3.7vw,16px);min-height:43px}
+}
+@media(max-width:350px){.reel-tab{font-size:12.5px}.reel-tabs{gap:4px}}
+
+
+
+/* Image slots stay grey until a configured photo successfully loads. */
+.media > img.slot-photo{opacity:0}
+.media.has-image > img.slot-photo{opacity:1}
+/* AVCI STUDIO — PREMIUM MOTION EFFECTS */
+
+
+/* Subtle cinematic image zoom */
+
+@media (hover: hover) and (pointer: fine) {
+    .media > img {
+        transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .media:hover > img {
+        transform: scale(1.045);
+    }
+
+    .enquire:hover,
+    .submit:hover {
+        transform: translateY(-2px);
+    }
+}
+
+/* AVCI STUDIO — NAVY HEADER */
+
+header {
+    background: #002147;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+header .brand img {
+    filter: brightness(0) invert(1);
+}
+
+header .navlinks {
+    background: #002147;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+header .navlinks a,
+header .menu-toggle {
+    color: #ffffff;
+}
+
+header a:focus-visible,
+header button:focus-visible {
+    outline-color: #ffffff;
+}
+/* AVCI STUDIO — SCROLLING MARQUEE */
+
+.studio-marquee {
+    display: flex;
+    align-items: stretch;
+    background: #002147;
+    color: white;
+    overflow: hidden;
+}
+
+.marquee-window {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 30s linear infinite;
+}
+
+.marquee-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-shrink: 0;
+    min-width: 100vw;
+    gap: 40px;
+    padding: 20px 24px;
+}
+
+.marquee-group span {
+    font-size: clamp(17px, 2vw, 23px);
+    font-family: Georgia, serif;
+    white-space: nowrap;
+}
+
+.marquee-group span::after {
+    content: " · ";
+    margin-left: 40px;
+    opacity: 0.5;
+}
+
+@keyframes marquee-scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.studio-marquee.is-paused .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee-toggle {
+    background: #002147;
+    color: white;
+    border: 0;
+    border-left: 1px solid #ffffff30;
+    padding: 0 16px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        animation: none;
+        width: 100%;
+    }
+
+    .marquee-group {
+        min-width: 0;
+        flex-wrap: wrap;
+    }
+
+    .marquee-group[aria-hidden="true"],
+    .marquee-toggle {
+        display: none;
+    }
+}/* AVCI STUDIO — PREMIUM TYPOGRAPHY */
+
+:root {
+    --serif: "Bodoni Moda", Georgia, serif;
+    --sans: "DM Sans", Arial, sans-serif;
+}
+
+body {
+    font-family: var(--sans);
+    font-weight: 400;
+}
+
+h1, h2, h3,
+.terms-summary-title {
+    font-family: var(--serif);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+}
+
+.hero h1 {
+    font-size: clamp(54px, 7vw, 116px);
+    line-height: 1;
+}
+
+.navlinks a,
+button,
+input,
+textarea,
+select,
+.reel-tab,
+.enquire {
+    font-family: var(--sans);
+}
+
+.marquee-group span {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+/* REMOVE VISIBLE PAUSE / PLAY BUTTON */
+
+.studio-marquee {
+    position: relative;
+}
+
+.marquee-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.marquee-toggle:focus-visible {
+    clip-path: none;
+    width: auto;
+    height: auto;
+    right: 10px;
+    top: 10px;
+    padding: 10px 15px;
+    z-index: 10;
+}
+
+.marquee-window:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+/* MOBILE TYPOGRAPHY */
+
+@media (max-width: 760px) {
+    .hero h1 {
+        font-size: clamp(43px, 12vw, 84px);
+    }
+}
+/* AVCI STUDIO — FULL-SCREEN HERO */
+
+/* Remove the margins around the hero */
+section[aria-label="Avci Studio introduction"] {
+    max-width: none;
+    padding: 0;
+}
+
+/* Full-screen hero section */
+.hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: calc(100svh - 82px);
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Expand the photograph */
+.hero-figure {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    animation: none;
+    z-index: 0;
+}
+
+.hero-media {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border: none;
+}
+
+.hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Darken the photograph slightly so text remains readable */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 21, 47, 0.65),
+        rgba(0, 21, 47, 0.08)
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Position the text over the photograph */
+.hero-copy {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 60px var(--gutter);
+}
+
+.hero h1,
+.hero-kicker,
+.hero-sub,
+.hero .text-link {
+    color: #ffffff;
+}
+
+/* Mobile layout */
+@media (max-width: 760px) {
+    .hero {
+        min-height: calc(100svh - 72px);
+        align-items: flex-end;
+    }
+
+    .hero-copy {
+        padding: 40px 24px;
+    }
+
+    .hero::after {
+        background: linear-gradient(
+            to top,
+            rgba(0, 21, 47, 0.8),
+            rgba(0, 21, 47, 0.1)
+        );
+    }
+}
+/* WHITE HEADER */
+
+header {
+    background: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+}
+
+header .brand img {
+    filter: none;
+}
+
+header .navlinks {
+    background: #ffffff;
+}
+
+header .navlinks a,
+header .menu-toggle {
+    color: #002147;
+}
+
+header a:focus-visible,
+header button:focus-visible {
+    outline-color: #002147;
+}
+.hero::after {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+/* AVCI STUDIO — FOUNDER SECTION */
+
+#studio {
+    background: #f7f7f4;
+    color: #171717;
+}
+
+#studio h2,
+#studio .eyebrow {
+    color: #002147;
+}
+
+#studio .studio-text {
+    color: #454545;
+}
+
+#studio figcaption {
+    color: #656565;
+}
+
+#studio .credentials {
+    border-top-color: #d5d8dc;
+}
+
+#studio .credential {
+    border-bottom-color: #d5d8dc;
+}
+
+#studio .credential dt {
+    color: #656565;
+}
+
+#studio .credential dd {
+    color: #002147;
+}
+
+
+/* AVCI STUDIO — PREMIUM CONTACT SECTION */
+
+#contact {
+    background: #002147;
+    color: #ffffff;
+    padding-block: clamp(65px, 9vw, 140px);
+}
+
+#contact h2 {
+    color: #ffffff;
+    font-size: clamp(48px, 6.5vw, 100px);
+}
+
+#contact .lead {
+    color: #c5d0df;
+}
+
+#contact label {
+    color: #ffffff;
+}
+
+#contact input,
+#contact select,
+#contact textarea {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    transition: border-color 0.3s, background 0.3s;
+}
+
+#contact select option {
+    background: #ffffff;
+    color: #002147;
+}
+
+#contact input:hover,
+#contact select:hover,
+#contact textarea:hover {
+    border-color: #ffffff;
+}
+
+#contact input:focus,
+#contact select:focus,
+#contact textarea:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #ffffff;
+}
+
+#contact .submit,
+#contact .copy-btn {
+    background: #ffffff;
+    color: #002147;
+    border: 1px solid #ffffff;
+}
+
+#contact .submit:hover,
+#contact .copy-btn:hover {
+    background: transparent;
+    color: #ffffff;
+}
+
+#contact .note,
+#contact .copy-state {
+    color: #c5d0df;
+}
+
+#contact .draft {
+    border-top-color: rgba(255, 255, 255, 0.3);
+}
+
+#contact :focus-visible {
+    outline-color: #ffffff;
+}
+
+/* AVCI STUDIO — MODERN STUDIO TYPOGRAPHY */
+
+:root {
+    --sans: "DM Sans", Arial, sans-serif;
+    --serif: var(--sans);
+}
+
+body {
+    font-family: var(--sans);
+    font-weight: 400;
+}
+
+/* Headings */
+
+h1, h2, h3,
+.terms-summary-title {
+    font-family: var(--sans);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.08;
+}
+
+/* Hero heading */
+
+.hero h1 {
+    font-weight: 500;
+    letter-spacing: -0.055em;
+    max-width: none;
+}
+
+.hero h1 em {
+    font-weight: 400;
+}
+
+/* Navigation */
+
+.navlinks a {
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+}
+
+/* Moving marquee */
+
+.marquee-group span {
+    font-family: var(--sans);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+}
+
+/* Mobile optimisation */
+
+@media (max-width: 760px) {
+    .hero h1 {
+        font-size: clamp(38px, 10.8vw, 84px);
+    }
+
+    .navlinks a {
+        font-size: 18px;
+    }
+}
+
+/* AVCI STUDIO — DUBAI FEATURES */
+
+.dubai-feature {
+    background: #f7f7f4;
+    padding-block: clamp(35px, 4.5vw, 65px);
+}
+
+.dubai-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: clamp(25px, 5vw, 80px);
+}
+
+.dubai-copy .eyebrow {
+    color: #656565;
+    margin-bottom: 14px;
+}
+
+.dubai-copy h2 {
+    color: #002147;
+    font-size: clamp(30px, 3.5vw, 48px);
+    margin-bottom: 16px;
+}
+
+.dubai-copy p:not(.eyebrow) {
+    color: #656565;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 38ch;
+}
+
+/* Collage */
+
+.dubai-collage {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 480px;
+    justify-self: end;
+}
+
+.dubai-collage figure {
+    margin: 0;
+    min-width: 0;
+}
+
+.dubai-collage a {
+    display: block;
+    overflow: hidden;
+    background: #e6e8ea;
+    border-radius: 4px;
+}
+
+.dubai-collage img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+}
+
+.dubai-collage a:hover img {
+    transform: scale(1.04);
+}
+
+.dubai-collage figcaption {
+    margin-top: 10px;
+    font-size: 11px;
+    color: #656565;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Mobile layout */
+
+@media (max-width: 760px) {
+    .dubai-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .dubai-collage {
+        justify-self: start;
+        gap: 8px;
+    }
+
+    .dubai-collage figcaption {
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dubai-collage img {
+        transition: none;
+    }
+
+    .dubai-collage a:hover img {
+        transform: none;
+    }
+}
+/* AVCI STUDIO — INTERNATIONAL RECOGNITION */
+
+.feature-strip {
+    background: #f7f7f4;
+    padding-block: 38px;
+}
+
+.feature-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.feature-summary::-webkit-details-marker {
+    display: none;
+}
+
+.feature-branding .eyebrow {
+    display: block;
+    color: #656565;
+    margin-bottom: 12px;
+}
+
+.feature-names {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    color: #002147;
+    font-size: clamp(23px, 3vw, 38px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+}
+
+.feature-divider {
+    width: 1px;
+    height: 30px;
+    background: #cbd0d5;
+}
+
+.feature-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #002147;
+    white-space: nowrap;
+}
+
+.feature-toggle::after {
+    content: "+";
+    font-size: 22px;
+}
+
+.feature-disclosure[open] .feature-toggle::after {
+    content: "−";
+}
+
+/* Expandable collage */
+
+.feature-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 550px;
+    margin: 30px auto 0;
+}
+
+.feature-gallery img {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: contain;
+    background: #e6e8ea;
+    display: block;
+}
+
+/* Mobile layout */
+
+@media (max-width: 760px) {
+    .feature-strip {
+        padding-block: 28px;
+    }
+
+    .feature-summary {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .feature-names {
+        gap: 15px;
+        font-size: 26px;
+        flex-wrap: wrap;
+    }
+
+    .feature-gallery {
+        gap: 8px;
+    }
+}
+/* CLEAN WHITE MARQUEE */
+
+.studio-marquee {
+    background: #ffffff;
+    color: #002147;
+    border-top: 1px solid #e0e0e0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.marquee-group span {
+    color: #002147;
+}
+
+.marquee-group span::after {
+    color: #aaaaaa;
+}
+
+.marquee-toggle {
+    background: #ffffff;
+    color: #002147;
+    border-left-color: #e0e0e0;
+}
+/* ========================================
+   AVCI STUDIO — CINEMATIC MOTION
+======================================== */
+
+/* Scroll progress indicator */
+
+#header::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #002147;
+    transform: scaleX(var(--page-progress, 0));
+    transform-origin: left;
+    pointer-events: none;
+}
+
+/* Cinematic hero text entrance */
+
+@keyframes studio-rise {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-kicker {
+    animation: studio-rise 0.9s ease 0.15s backwards;
+}
+
+.hero h1 {
+    animation: studio-rise 1.1s cubic-bezier(0.22, 1, 0.36, 1)
+               0.3s backwards;
+}
+
+.hero-sub {
+    animation: studio-rise 0.9s ease 0.55s backwards;
+}
+
+.hero-actions {
+    animation: studio-rise 0.9s ease 0.75s backwards;
+}
+
+/* Cinematic hero photograph */
+
+@keyframes studio-photo-in {
+    from {
+        transform: scale(1.07);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+.hero-media.has-image > img.hero-photo {
+    /* The small matching preview and full hero use identical crops. */
+    opacity: 1;
+    animation: none;
+    transition: none;
+    transform: none;
+    color: transparent;
+}
+
+
+/* Portfolio category transitions */
+
+.reel-ready .slide-caption {
+    transition:
+        opacity 0.4s ease,
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reel-ready .portfolio-slide:not(.is-active) .slide-caption {
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+.reel-ready .portfolio-slide.is-active .slide-caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Refined hover effects */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .service h3 {
+        transition: transform 0.35s ease;
+    }
+
+    .service:hover h3 {
+        transform: translateX(6px);
+    }
+
+    .enquire,
+    .submit {
+        transition:
+            transform 0.3s ease,
+            background 0.3s ease,
+            color 0.3s ease,
+            border-color 0.3s ease;
+    }
+
+    .enquire:hover,
+    .submit:hover {
+        transform: translateY(-3px);
+    }
+}
+
+
+
+/* Accessibility — reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-kicker,
+    .hero h1,
+    .hero-sub,
+    .hero-actions,
+    .hero-media.has-image > img {
+        animation: none;
+    }
+
+    .reel-ready .slide-caption {
+        transition: none;
+        transform: none !important;
+    }
+
+    .service h3,
+    .enquire,
+    .submit {
+        transition: none;
+    }
+
+    .service:hover h3,
+    .enquire:hover,
+    .submit:hover {
+        transform: none;
+    }
+}
+/* AVCI STUDIO — INTERACTIVE VIEWFINDER CURSOR */
+
+.studio-pointer {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    z-index: 9999;
+    pointer-events: none;
+    mix-blend-mode: normal;
+    will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine)
+       and (prefers-reduced-motion: no-preference) {
+
+    /* Native modal dialogs sit above the custom cursor in the browser top layer. */
+    html.studio-cursor-active:not(.package-dialog-open),
+    html.studio-cursor-active:not(.package-dialog-open) * {
+        cursor: none !important;
+    }
+
+    html.studio-cursor-active:not(.package-dialog-open) .studio-pointer {
+        display: block;
+    }
+
+    /* The full-screen dialog includes both the panel and its surrounding area. */
+    html.studio-cursor-active.package-dialog-open .package-dialog,
+    html.studio-cursor-active.package-dialog-open .package-dialog * {
+        cursor: none !important;
+    }
+
+    html.studio-cursor-active.package-dialog-open .package-dialog .studio-pointer {
+        display: block;
+    }
+}
+
+/* Outer circle */
+
+.studio-pointer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    border: 1px solid #f7f7f4;
+    box-shadow: 0 0 0 1px #15171b99;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.18s ease, height 0.18s ease;
+}
+
+/* Centre dot */
+
+.studio-pointer::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 4px;
+    background: #15171b;
+    box-shadow: 0 0 0 1px #ffffffb3;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Expand over links and buttons */
+
+.studio-pointer.is-interactive::before {
+    width: 38px;
+    height: 38px;
+}
+
+/* Portfolio drag cursor */
+
+.studio-pointer.is-gallery::before {
+    width: 48px;
+    height: 48px;
+}
+
+.studio-pointer.is-gallery::after {
+    content: "↔";
+    width: auto;
+    height: auto;
+    background: transparent;
+    color: white;
+    font-size: 22px;
+    line-height: 1;
+}
+/* AVCI STUDIO — SIGNATURE EDITORIAL PATTERN */
+
+#services,
+#studio {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Shared pattern styling */
+
+#services::before,
+#studio::before {
+    content: "";
+    position: absolute;
+    width: min(55%, 750px);
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 1;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(0, 33, 71, 0.23) 1.2px,
+            transparent 1.7px
+        ),
+        radial-gradient(
+            circle,
+            rgba(0, 33, 71, 0.16) 0.7px,
+            transparent 1.2px
+        );
+
+    background-size: 18px 18px;
+    background-position: 0 0, 9px 9px;
+}
+
+/* Services — pattern in the bottom left */
+
+#services::before {
+    bottom: 0;
+    left: 0;
+    right: auto;
+    top: auto;
+
+    -webkit-mask-image: radial-gradient(
+        ellipse at bottom left,
+        black 25%,
+        transparent 85%
+    );
+
+    mask-image: radial-gradient(
+        ellipse at bottom left,
+        black 25%,
+        transparent 85%
+    );
+}
+
+/* About — pattern in the top right */
+
+#studio::before {
+    top: 0;
+    right: 0;
+    bottom: auto;
+    left: auto;
+
+    -webkit-mask-image: radial-gradient(
+        ellipse at top right,
+        black 15%,
+        transparent 75%
+    );
+
+    mask-image: radial-gradient(
+        ellipse at top right,
+        black 15%,
+        transparent 75%
+    );
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+    #services::before,
+    #studio::before {
+        width: 85%;
+        height: 350px;
+        opacity: 0.75;
+    }
+}
+/* AVCI STUDIO — EDITORIAL LINE PATTERN */
+
+#work {
+    position: relative;
+    isolation: isolate;
+}
+
+#work::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 70%;
+    height: 400px;
+    opacity: 1;
+    z-index: -1;
+    pointer-events: none;
+
+    background: repeating-linear-gradient(
+        135deg,
+        rgba(0, 33, 71, 0.09) 0px,
+        rgba(0, 33, 71, 0.09) 1px,
+        transparent 1px,
+        transparent 28px
+    );
+
+    -webkit-mask-image: radial-gradient(
+        ellipse at top right,
+        black 20%,
+        transparent 90%
+    );
+
+    mask-image: radial-gradient(
+        ellipse at top right,
+        black 20%,
+        transparent 90%
+    );
+}
+
+@media (max-width: 760px) {
+    #work::before {
+        width: 90%;
+        height: 250px;
+        opacity: 0.7;
+    }
+}
+/* ========================================
+   AVCI STUDIO — PREMIUM SERVICES
+======================================== */
+
+#services .services {
+    display: block;
+}
+
+/* Section heading */
+
+.services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    margin-bottom: 45px;
+}
+
+#services .services-header .lead {
+    max-width: 32ch;
+    font-size: 16px;
+}
+
+/* Asymmetrical layout */
+
+#services .service-list {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 0 40px;
+    border: none;
+}
+
+/* Standard service panels */
+
+#services .service {
+    padding: 28px 20px;
+    min-width: 0;
+    border-bottom: 1px solid #dcdedc;
+    transition: background 0.35s ease;
+}
+
+#services .service h3 {
+    font-size: clamp(25px, 3vw, 42px);
+    letter-spacing: -0.045em;
+}
+
+#services .service p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+/* Main Events panel */
+
+#services .service-featured {
+    grid-row: span 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 410px;
+    padding: clamp(25px, 4vw, 55px);
+    gap: 35px;
+    background: #eaf0f5;
+    border: 1px solid #dce4eb;
+}
+
+/* Signature diagonal lines */
+
+#services .service-featured::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 80%;
+    height: 80%;
+    z-index: -1;
+    pointer-events: none;
+
+    background: repeating-linear-gradient(
+        135deg,
+        rgba(0, 33, 71, 0.10) 0px,
+        rgba(0, 33, 71, 0.10) 1px,
+        transparent 1px,
+        transparent 22px
+    );
+
+    mask-image: radial-gradient(
+        ellipse at top right,
+        black 15%,
+        transparent 85%
+    );
+}
+
+/* Featured typography */
+
+#services .service-featured h3 {
+    font-size: clamp(52px, 6vw, 95px);
+    font-weight: 500;
+    letter-spacing: -0.06em;
+}
+
+#services .service-featured .eyebrow {
+    font-size: 11px;
+    color: #002147;
+    margin: 0;
+}
+
+#services .service-featured p:not(.eyebrow) {
+    font-size: 18px;
+    max-width: 28ch;
+}
+
+/* Refined enquiry buttons */
+
+#services .enquire {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #002147;
+    padding: 10px 0;
+    color: #002147;
+    font-size: 14px;
+}
+
+#services .enquire span {
+    display: inline-block;
+    margin-left: 5px;
+    transition: transform 0.3s ease;
+}
+
+#services .service-featured .enquire {
+    background: #002147;
+    color: #ffffff;
+    border: 1px solid #002147;
+    padding: 16px 20px;
+    white-space: normal;
+}
+
+/* Interactive hover effects */
+
+@media (hover: hover) and (pointer: fine) {
+
+    #services .service:not(.service-featured):hover {
+        background: #f0f3f6;
+    }
+
+    #services .enquire:hover span {
+        transform: translate(4px, -4px);
+    }
+
+    #services .service-featured .enquire:hover {
+        background: #ffffff;
+        color: #002147;
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 760px) {
+
+    .services-header {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 28px;
+        gap: 10px;
+    }
+
+    #services .service-list {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    #services .service-featured {
+        grid-row: auto;
+        min-height: 320px;
+        margin-bottom: 10px;
+    }
+
+    #services .service:not(.service-featured) {
+        padding: 24px 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #services .service,
+    #services .enquire,
+    #services .enquire span {
+        transition: none;
+    }
+
+    #services .enquire:hover span {
+        transform: none;
+    }
+}
+/* Remove pattern from Events panel */
+
+#services .service-featured::before {
+    display: none;
+}
+
+#services .service-featured {
+    background: #eaf0f5;
+}
+/* AVCI STUDIO — NAVY FOOTER */
+
+footer {
+    background: #002147;
+    color: #ffffff;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+footer .brand img {
+    filter: brightness(0) invert(1);
+}
+
+footer .footer-location,
+footer .footer-right,
+footer .footer-links,
+footer .footer-meta {
+    color: #ffffff;
+}
+
+footer a:hover {
+    color: #c5d0df;
+}
+
+footer a:focus-visible {
+    outline-color: #ffffff;
+}
+
+.footer-inner {
+    padding-block: 45px;
+}
+/* ========================================
+   AVCI STUDIO — SIGNATURE CONTACT SECTION
+======================================== */
+
+#contact {
+    position: relative;
+    isolation: isolate;
+    background: #ffffff;
+    color: #002147;
+}
+
+/* Oversized editorial lens pattern */
+
+#contact::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 65%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+
+    background: repeating-radial-gradient(
+        circle at bottom left,
+        transparent 0px,
+        transparent 32px,
+        rgba(0, 33, 71, 0.15) 32px,
+        rgba(0, 33, 71, 0.15) 33px,
+        transparent 33px,
+        transparent 52px
+    );
+
+    -webkit-mask-image: linear-gradient(
+        to right,
+        black 10%,
+        transparent 95%
+    );
+
+    mask-image: linear-gradient(
+        to right,
+        black 10%,
+        transparent 95%
+    );
+}
+
+/* Contact typography */
+
+#contact h2 {
+    color: #002147;
+}
+
+#contact .lead {
+    color: #656565;
+}
+
+#contact label {
+    color: #002147;
+}
+
+/* Clean form fields */
+
+#contact input,
+#contact select,
+#contact textarea {
+    background: #ffffff;
+    border: 1px solid #cbd3dc;
+    color: #002147;
+}
+
+#contact input:hover,
+#contact select:hover,
+#contact textarea:hover {
+    border-color: #002147;
+}
+
+#contact input:focus,
+#contact select:focus,
+#contact textarea:focus {
+    background: #f7f9fc;
+    border-color: #002147;
+}
+
+/* Signature navy buttons */
+
+#contact .submit,
+#contact .copy-btn {
+    background: #002147;
+    color: #ffffff;
+    border: 1px solid #002147;
+}
+
+#contact .submit:hover,
+#contact .copy-btn:hover {
+    background: #ffffff;
+    color: #002147;
+}
+
+#contact .note,
+#contact .copy-state {
+    color: #656565;
+}
+
+#contact .draft {
+    border-top-color: #dcdedc;
+}
+
+#contact :focus-visible {
+    outline-color: #002147;
+}
+
+/* Mobile layout */
+
+@media (max-width: 760px) {
+    #contact::before {
+        top: 0;
+        bottom: auto;
+        width: 100%;
+        height: 280px;
+        opacity: 0.7;
+    }
+}
+/* AVCI STUDIO — NAVY SERVICES SECTION */
+
+#services {
+    background: #002147;
+    color: #ffffff;
+}
+
+/* Remove existing section pattern */
+
+#services::before {
+    display: none;
+}
+
+/* Main heading */
+
+#services h2 {
+    color: #ffffff;
+}
+
+#services .services-header .lead {
+    color: #c5d0df;
+}
+
+/* Standard services */
+
+#services .service:not(.service-featured) {
+    border-bottom-color: rgba(255, 255, 255, 0.25);
+}
+
+#services .service:not(.service-featured) h3 {
+    color: #ffffff;
+}
+
+#services .service:not(.service-featured) p {
+    color: #c5d0df;
+}
+
+#services .service:not(.service-featured) .enquire {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+}
+
+/* White featured Events panel */
+
+#services .service-featured {
+    background: #ffffff;
+    border: 1px solid #ffffff;
+}
+
+#services .service-featured::before {
+    display: none;
+}
+
+#services .service-featured h3 {
+    color: #002147;
+}
+
+#services .service-featured p {
+    color: #454545;
+}
+
+/* Hover effects */
+
+@media (hover: hover) and (pointer: fine) {
+
+    #services .service:not(.service-featured):hover {
+        background: rgba(255, 255, 255, 0.07);
+    }
+
+    #services .service:not(.service-featured) .enquire:hover {
+        background: transparent;
+        color: #ffffff;
+    }
+}
+
+#services :focus-visible {
+    outline-color: #ffffff;
+}
+
+#services .service-featured :focus-visible {
+    outline-color: #002147;
+}
+/* Connect section — seamless extension of About */
+
+section[aria-labelledby="connectTitle"] {
+    background: #f7f7f4;
+    border-top: none;
+}
+
+.linkedin-strip {
+    padding-top: 0;
+    padding-bottom: 60px;
+}
+/* AVCI STUDIO — INTEGRATED FOUNDER SOCIALS */
+
+#studio .studio-inner {
+    align-items: start;
+}
+
+.founder-connect {
+    margin-top: 30px;
+}
+
+#studio .founder-connect h3 {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: #002147;
+    margin-bottom: 16px;
+}
+
+#studio .founder-socials {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    min-width: 0;
+    width: 100%;
+}
+
+#studio .founder-socials .social-link {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #cbd3dc;
+    font-size: 17px;
+    gap: 10px;
+}
+
+.founder-socials .social-link small {
+    font-size: 11px;
+    color: #656565;
+}
+
+@media (max-width: 480px) {
+    #studio .founder-socials {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
+/* AVCI STUDIO — CHAMPAGNE GOLD ACCENTS */
+
+:root {
+    --gold: #C6A76B;
+}
+
+/* Gold scrolling progress indicator */
+
+#header::after {
+    background: var(--gold);
+}
+
+/* Hero button underline */
+
+.hero .text-link {
+    border-bottom-color: var(--gold);
+}
+
+.hero .text-link::after {
+    background: var(--gold);
+}
+
+/* Selected portfolio category */
+
+.reel-tab[aria-pressed="true"]::after {
+    background: var(--gold);
+    height: 3px;
+}
+
+/* Featured Events panel */
+
+#services .service-featured {
+    border-top: 3px solid var(--gold);
+}
+
+/* Gold arrows against navy */
+
+#services .service:not(.service-featured) .enquire span {
+    color: var(--gold);
+}
+
+/* Founder social links */
+
+#studio .founder-socials .social-link {
+    border-bottom-color: var(--gold);
+}
+
+/* Contact section accent */
+
+#contact .lead {
+    border-left: 2px solid var(--gold);
+    padding-left: 16px;
+}
+
+/* Gold detail on enquiry button */
+
+#contact .submit {
+    box-shadow: inset 0 -2px 0 var(--gold);
+}
+
+/* Footer links */
+
+footer .footer-right a:hover {
+    color: var(--gold);
+}
+/* AVCI STUDIO — COMPLETE BRAND PALETTE */
+
+:root {
+    --navy: #002147;
+    --warm-white: #F7F7F4;
+    --soft-blue: #A7C4E6;
+    --gold: #C6A76B;
+    --charcoal: #15171B;
+    --ink: var(--charcoal);
+}
+
+/* Refined body typography */
+
+body {
+    color: var(--charcoal);
+}
+
+/* Warm founder background */
+
+#studio {
+    background-color: var(--warm-white);
+}
+
+#studio .studio-text {
+    color: var(--charcoal);
+}
+
+/* Soft blue typography on navy */
+
+#services .services-header .lead,
+#services .service:not(.service-featured) p {
+    color: var(--soft-blue);
+}
+
+/* Featured Events panel */
+
+#services .service-featured {
+    background: var(--warm-white);
+    border-color: var(--warm-white);
+    border-top-color: var(--gold);
+}
+
+#services .service-featured p:not(.eyebrow) {
+    color: var(--charcoal);
+}
+
+/* Soft blue form interaction */
+
+#contact input:focus,
+#contact select:focus,
+#contact textarea:focus {
+    background: #f2f6fb;
+    border-color: var(--navy);
+}
+
+/* Footer secondary text */
+
+footer .footer-meta {
+    color: var(--soft-blue);
+}
+/* FIX PORTFOLIO SCROLLING */
+
+.portfolio-track {
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: auto;
+    touch-action: pan-x pan-y pinch-zoom;
+}
+/* ========================================
+   AVCI STUDIO — CINEMATIC OPENING SEQUENCE
+======================================== */
+
+#avciIntro {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    background: #002147;
+    place-items: center;
+    overflow: hidden;
+    clip-path: inset(0);
+    transition: clip-path 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+html.avci-intro-active {
+    overflow: hidden;
+}
+
+html.avci-intro-active #avciIntro {
+    display: grid;
+}
+
+/* Studio logo */
+
+.avci-intro-logo {
+    width: clamp(220px, 28vw, 420px);
+    height: auto;
+    filter: brightness(0) invert(1);
+    transition:
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.5s ease;
+}
+
+/* Loading counter and gold line */
+
+.avci-intro-bottom {
+    position: absolute;
+    bottom: clamp(24px, 5vw, 65px);
+    left: clamp(24px, 5vw, 65px);
+    right: clamp(24px, 5vw, 65px);
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.avci-intro-line {
+    height: 2px;
+    flex: 1;
+    background: rgba(255, 255, 255, 0.15);
+    overflow: hidden;
+}
+
+.avci-intro-line span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #C6A76B;
+    transform: scaleX(var(--intro-progress, 0));
+    transform-origin: left;
+}
+
+.avci-intro-counter {
+    color: #ffffff;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    min-width: 65px;
+}
+
+/* Cinematic exit */
+
+html.avci-intro-exit #avciIntro {
+    clip-path: inset(0 0 100% 0);
+}
+
+html.avci-intro-exit .avci-intro-logo {
+    transform: scale(1.25);
+    opacity: 0;
+}
+
+/* Pause hero animation until intro finishes */
+
+html.avci-intro-active:not(.avci-intro-exit) .hero-kicker,
+html.avci-intro-active:not(.avci-intro-exit) .hero h1,
+html.avci-intro-active:not(.avci-intro-exit) .hero-sub,
+html.avci-intro-active:not(.avci-intro-exit) .hero-actions,
+html.avci-intro-active:not(.avci-intro-exit) .hero-media img {
+    animation-play-state: paused;
+}
+
+/* Keep the cursor visible during the intro */
+
+html.avci-intro-active,
+html.avci-intro-active * {
+    cursor: progress !important;
+}
+
+html.avci-intro-active .studio-pointer {
+    display: none !important;
+}
+
+/* Mobile refinement */
+
+@media (max-width: 760px) {
+    .avci-intro-logo {
+        width: 65%;
+        max-width: 300px;
+    }
+
+    .avci-intro-counter {
+        font-size: 17px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    #avciIntro {
+        display: none !important;
+    }
+
+    html.avci-intro-active {
+        overflow: auto;
+    }
+}
+/* CINEMATIC INTRO REFINEMENT */
+
+#avciIntro {
+    background:
+        radial-gradient(
+            ellipse at center,
+            #002147 20%,
+            transparent 90%
+        ),
+        repeating-linear-gradient(
+            135deg,
+            rgba(167, 196, 230, 0.09) 0px,
+            rgba(167, 196, 230, 0.09) 1px,
+            transparent 1px,
+            transparent 35px
+        ),
+        #002147;
+
+    transition: clip-path 0.65s cubic-bezier(0.76, 0, 0.24, 1) 0.15s;
+}
+
+/* Logo fade and zoom entrance */
+
+@keyframes avci-logo-arrive {
+    from {
+        opacity: 0;
+        transform: scale(0.75);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.avci-intro-logo {
+    animation: avci-logo-arrive 0.95s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Gold camera viewfinder corners */
+
+#avciIntro::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(85vw, 520px);
+    height: clamp(120px, 16vw, 210px);
+    transform: translate(-50%, -50%);
+
+    background:
+        linear-gradient(#C6A76B, #C6A76B) top left / 24px 1px no-repeat,
+        linear-gradient(#C6A76B, #C6A76B) top left / 1px 24px no-repeat,
+        linear-gradient(#C6A76B, #C6A76B) top right / 24px 1px no-repeat,
+        linear-gradient(#C6A76B, #C6A76B) top right / 1px 24px no-repeat,
+        linear-gradient(#C6A76B, #C6A76B) bottom left / 24px 1px no-repeat,
+        linear-gradient(#C6A76B, #C6A76B) bottom left / 1px 24px no-repeat,
+        linear-gradient(#C6A76B, #C6A76B) bottom right / 24px 1px no-repeat,
+        linear-gradient(#C6A76B, #C6A76B) bottom right / 1px 24px no-repeat;
+
+    opacity: 0.8;
+    pointer-events: none;
+    transition: transform 0.6s ease, opacity 0.5s ease;
+}
+
+/* Exit animation */
+
+html.avci-intro-exit .avci-intro-logo {
+    animation: none;
+    transform: scale(0.8);
+    opacity: 0;
+}
+
+html.avci-intro-exit #avciIntro::before {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0;
+}
+/* AVCI STUDIO — KINETIC LOGO REVEAL */
+
+@keyframes avci-logo-spring {
+
+    0% {
+        opacity: 0;
+        transform: translateY(35px) scale(0.3);
+        filter: brightness(0) invert(1) blur(12px);
+    }
+
+    38% {
+        opacity: 1;
+        transform: translateY(-6px) scale(1.15);
+        filter: brightness(0) invert(1) blur(0px);
+    }
+
+    55% {
+        transform: translateY(3px) scale(0.93);
+    }
+
+    72% {
+        transform: translateY(0) scale(1.04);
+    }
+
+    87% {
+        transform: scale(0.99);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.avci-intro-logo {
+    animation: avci-logo-spring 1.1s cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
+}
+
+/* Camera frame locks into position */
+
+@keyframes avci-viewfinder-lock {
+
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.5);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.96);
+    }
+
+    100% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+#avciIntro::before {
+    animation: avci-viewfinder-lock 0.9s ease 0.15s backwards;
+}
+
+html.avci-intro-exit .avci-intro-logo,
+html.avci-intro-exit #avciIntro::before {
+    animation: none;
+}
+/* AVCI STUDIO — CINEMATIC SPEED RAMP */
+
+@keyframes avci-smooth-in {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.65);
+        filter: brightness(0) invert(1) blur(8px);
+        animation-timing-function: cubic-bezier(0.1, 0.85, 0.2, 1);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.025);
+        filter: brightness(0) invert(1) blur(0px);
+        animation-timing-function: ease-out;
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes avci-smooth-out {
+
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.82);
+    }
+}
+
+.avci-intro-logo {
+    animation: avci-smooth-in 1s backwards;
+}
+
+html.avci-intro-exit .avci-intro-logo {
+    animation: avci-smooth-out 0.65s
+        cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Smooth viewfinder entrance */
+
+@keyframes avci-frame-smooth {
+
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+
+    to {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+#avciIntro::before {
+    animation: avci-frame-smooth 0.9s
+        cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+/* AVCI STUDIO — EDITORIAL BACKGROUND DEPTH */
+
+body {
+    background: #F7F7F4;
+}
+
+/* Portfolio — subtle soft-blue lighting */
+
+#work {
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(167, 196, 230, 0.25),
+            transparent 55%
+        ),
+        #ffffff;
+}
+
+/* About — refined warm white */
+
+#studio {
+    background:
+        radial-gradient(
+            ellipse at bottom left,
+            rgba(198, 167, 107, 0.10),
+            transparent 60%
+        ),
+        #F7F7F4;
+}
+
+/* Remove remaining dots */
+
+#studio::before {
+    display: none;
+}
+
+/* Contact — champagne gold lighting */
+
+#contact {
+    background:
+        radial-gradient(
+            ellipse at bottom left,
+            rgba(198, 167, 107, 0.17),
+            transparent 55%
+        ),
+        #ffffff;
+}
+/* AVCI STUDIO — PREMIUM LOGO FADE */
+
+@keyframes avci-premium-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes avci-premium-out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+/* Logo entrance */
+
+.avci-intro-logo {
+    transform: none;
+    filter: brightness(0) invert(1);
+    animation: avci-premium-in 1s ease-in-out backwards;
+}
+
+/* Logo exit */
+
+html.avci-intro-exit .avci-intro-logo {
+    transform: none;
+    animation: avci-premium-out 0.6s ease-in-out both;
+}
+
+/* Camera frame entrance */
+
+#avciIntro::before {
+    animation: avci-premium-in 1.1s ease-in-out backwards;
+    transform: translate(-50%, -50%);
+    opacity: 1;
+}
+
+/* Camera frame exit */
+
+html.avci-intro-exit #avciIntro::before {
+    transform: translate(-50%, -50%);
+    animation: avci-premium-out 0.6s ease-in-out both;
+}
+/* AVCI STUDIO — CINEMATIC INTRO BACKGROUND */
+
+#avciIntro {
+    background:
+        radial-gradient(
+            ellipse at top left,
+            rgba(167, 196, 230, 0.18),
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at bottom right,
+            rgba(198, 167, 107, 0.12),
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at center,
+            transparent 30%,
+            rgba(0, 0, 0, 0.25) 100%
+        ),
+        #002147;
+}
+/* AVCI STUDIO — ARCHITECTURAL CONTACT DESIGN */
+
+#contact {
+    background: #ffffff;
+    position: relative;
+    isolation: isolate;
+}
+
+#contact::before {
+    display: block;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 62%;
+    height: 100%;
+    opacity: 1;
+
+    background: linear-gradient(
+        155deg,
+        #F7F7F4,
+        rgba(167, 196, 230, 0.35) 55%,
+        rgba(198, 167, 107, 0.17)
+    );
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        65% 100%,
+        0 100%
+    );
+
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+/* Mobile design */
+
+@media (max-width: 760px) {
+    #contact::before {
+        width: 100%;
+        height: 260px;
+
+        clip-path: polygon(
+            0 0,
+            100% 0,
+            100% 65%,
+            0 100%
+        );
+    }
+}
+/* TERMS AND CONDITIONS CHECKBOX */
+
+#contact .terms-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+#contact .terms-consent input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    min-height: 18px;
+    flex-shrink: 0;
+    padding: 0;
+    margin: 2px 0 0;
+    accent-color: #002147;
+    cursor: pointer;
+}
+
+#contact .terms-consent label {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#contact .terms-consent a {
+    color: #002147;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* AVCI STUDIO — WHY CHOOSE US */
+
+#why-us {
+    background: #414449;
+    color: var(--warm-white, #F7F7F4);
+    padding-block: clamp(64px, 8vw, 120px);
+}
+
+.why-us-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: start;
+    gap: clamp(36px, 8vw, 128px);
+}
+
+.why-us-heading .eyebrow {
+    color: #E3CFA7;
+    margin-bottom: 22px;
+}
+
+#why-us h2 {
+    color: var(--warm-white, #F7F7F4);
+    font-size: clamp(42px, 5.5vw, 84px);
+    line-height: 1.02;
+    letter-spacing: -.045em;
+}
+
+.why-us-copy {
+    border-left: 1px solid rgba(255, 255, 255, .22);
+    padding-left: clamp(24px, 4vw, 60px);
+    color: #E9E8E6;
+    font-size: clamp(16px, 1.35vw, 19px);
+    line-height: 1.75;
+    max-width: 640px;
+}
+
+.why-us-copy p + p {
+    margin-top: 20px;
+}
+
+@media (max-width: 760px) {
+    .why-us-inner {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    #why-us h2 {
+        font-size: clamp(38px, 9vw, 60px);
+    }
+
+    .why-us-copy {
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, .22);
+        padding: 26px 0 0;
+    }
+}
+/* Why choose us — Disney photograph */
+/* WHY CHOOSE US — DISNEY PHOTOGRAPH */
+
+.why-us-photo {
+    margin-top: 35px;
+    max-width: 520px;
+}
+
+.why-us-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 3px;
+}
+
+.why-us-photo figcaption {
+    margin-top: 12px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #D0D0D0;
+}
+
+.why-us-inner {
+    align-items: center;
+}
+
+@media (max-width: 760px) {
+    .why-us-photo {
+        margin-top: 25px;
+        max-width: 100%;
+    }
+}
+
+/* AVCI STUDIO — INSTAGRAM GALLERY */
+
+.instagram-section {
+    background: #F7F7F4;
+    padding: 65px 0 40px;
+}
+
+.instagram-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.instagram-heading h2 {
+    color: #002147;
+    font-size: clamp(26px, 3vw, 42px);
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.instagram-heading a {
+    color: #002147;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    transition: color 0.25s ease;
+}
+
+.instagram-heading a:hover {
+    color: #C6A76B;
+}
+
+.instagram-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.instagram-grid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+}
+
+.instagram-grid img:hover {
+    opacity: 0.75;
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+    .instagram-section {
+        padding: 40px 0 25px;
+    }
+
+    .instagram-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .instagram-grid img {
+        aspect-ratio: 1 / 1;
+    }
+}
+
+/* AVCI STUDIO — PORTFOLIO LINKS AND INDIVIDUAL PAGES */
+.portfolio-image-link {
+    display: grid;
+    min-width: 0;
+    text-decoration: none;
+    cursor: pointer;
+}
+.portfolio-title-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .25em;
+}
+.portfolio-title-link span {
+    font-size: .58em;
+    color: var(--navy);
+    transition: transform .25s ease;
+}
+.portfolio-title-link:hover span { transform: translate(3px,-3px); }
+.portfolio-image-link:focus-visible, .portfolio-title-link:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 3px;
+}
+.reel-ready .portfolio-slide:focus-within .slide-caption { opacity: 1; }
+
+/* Four curated photographs with a balanced mobile arrangement. */
+.instagram-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; max-width: 900px; margin-inline: auto; }
+.instagram-grid img { width: 100%; min-width: 0; }
+@media (max-width: 760px) {
+    .instagram-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 460px; }
+    .instagram-grid img { aspect-ratio: 4 / 3; }
+}
+
+.portfolio-page { background: var(--warm-white, #F7F7F4); }
+.portfolio-page-header { background: #fff; }
+.portfolio-back {
+    color: var(--navy);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    white-space: nowrap;
+}
+.portfolio-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.portfolio-intro {
+    padding-block: clamp(52px, 8vw, 112px) clamp(26px, 4vw, 52px);
+}
+.portfolio-intro .eyebrow { color: var(--muted); margin-bottom: 20px; }
+.portfolio-intro h1 {
+    color: var(--navy);
+    font-size: clamp(42px, 6.7vw, 104px);
+    line-height: 1.04;
+    margin-bottom: 20px;
+    max-width: 15ch;
+    overflow-wrap: anywhere;
+}
+.portfolio-description {
+    font-size: clamp(17px, 1.5vw, 22px);
+    color: var(--muted);
+    line-height: 1.5;
+    max-width: 56ch;
+}
+.portfolio-feature-credit {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 16px;
+}
+.portfolio-category-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px clamp(18px, 3vw, 38px);
+    padding-block: 0 28px;
+}
+.portfolio-category-nav a {
+    font-size: 15px;
+    color: var(--muted);
+    padding: 7px 0;
+    border-bottom: 2px solid transparent;
+}
+.portfolio-category-nav a:hover,
+.portfolio-category-nav a[aria-current="page"] {
+    color: var(--navy);
+    border-bottom-color: var(--gold, #C6A76B);
+}
+.portfolio-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(18px, 3vw, 40px);
+    padding-bottom: clamp(42px, 7vw, 100px);
+}
+.portfolio-project { min-width: 0; }
+.portfolio-project > a {
+    display: block;
+    overflow: hidden;
+    background: #E7E8E5;
+}
+.portfolio-project img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    transition: transform .5s cubic-bezier(.2,.7,.3,1);
+}
+.portfolio-project > a:hover img { transform: scale(1.025); }
+.portfolio-project figcaption {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-top: 10px;
+    color: var(--muted);
+}
+.portfolio-empty {
+    grid-column: 1 / -1;
+    min-height: 180px;
+    border-block: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    padding: 28px 0;
+    color: var(--muted);
+    font-size: clamp(16px, 1.5vw, 20px);
+}
+.portfolio-empty[hidden], .portfolio-project[hidden] { display: none; }
+.portfolio-cta {
+    background: var(--navy);
+    color: #fff;
+    padding-block: clamp(48px, 6vw, 90px);
+}
+.portfolio-cta h2 {
+    color: #fff;
+    font-size: clamp(32px, 4.5vw, 66px);
+    line-height: 1.06;
+    margin-bottom: 26px;
+    max-width: 19ch;
+}
+.portfolio-cta a {
+    color: #fff;
+    border-bottom: 1px solid var(--gold, #C6A76B);
+    font-size: 18px;
+    padding-bottom: 7px;
+}
+.portfolio-cta a:focus-visible { outline-color: #fff; }
+.portfolio-page-footer {
+    background: var(--navy);
+    border-top: 1px solid #ffffff24;
+    color: #fff;
+}
+.portfolio-page-footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-block: 22px;
+    font-size: 13px;
+}
+.portfolio-page-footer a:hover { text-decoration: underline; }
+@media (max-width: 760px) {
+    .portfolio-page-header .navigation { gap: 16px; }
+    .portfolio-page-header .brand { width: min(145px, 42vw); }
+    .portfolio-back { font-size: 13px; }
+    .portfolio-category-nav { gap: 5px 18px; padding-bottom: 24px; }
+    .portfolio-gallery { grid-template-columns: minmax(0, 1fr); }
+    .portfolio-empty { min-height: 130px; }
+    .instagram-grid img { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-project img, .portfolio-title-link span { transition: none; }
+    .portfolio-project > a:hover img, .portfolio-title-link:hover span { transform: none; }
+}
+/* AVCI STUDIO — WORK DROPDOWN */
+
+.work-menu {
+    position: relative;
+}
+
+.work-menu-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 0;
+    border: none;
+    background: transparent;
+    color: #002147;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    min-height: 36px;
+}
+
+.work-menu-toggle span {
+    transition: transform 0.25s ease;
+}
+
+.work-menu-toggle[aria-expanded="true"] span {
+    transform: rotate(180deg);
+}
+
+.work-dropdown {
+    position: absolute;
+    top: 100%;
+    left: -20px;
+    min-width: 230px;
+    padding: 14px;
+    background: #FFFFFF;
+    border: 1px solid #EAEAEA;
+    box-shadow: 0 12px 35px rgba(0, 33, 71, 0.08);
+    animation: dropdown-in 0.25s ease both;
+}
+
+.work-dropdown[hidden] {
+    display: none;
+}
+
+.navlinks .work-dropdown a {
+    display: block;
+    padding: 11px 12px;
+    font-size: 15px;
+    transition: background 0.2s ease;
+}
+
+.navlinks .work-dropdown a:after {
+    display: none;
+}
+
+.work-dropdown a:hover {
+    background: #F7F7F4;
+}
+
+@keyframes dropdown-in {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE DROPDOWN */
+
+@media (max-width: 760px) {
+    .work-menu-toggle {
+        font-size: 18px;
+        min-height: 44px;
+    }
+
+    .work-dropdown {
+        position: static;
+        box-shadow: none;
+        border: none;
+        padding: 10px 0 0 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .work-dropdown {
+        animation: none;
+    }
+}
+
+/* Match the existing navigation and show keyboard focus. */
+.work-menu-toggle:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 4px;
+}
+.work-menu-toggle[aria-expanded="true"] {
+    color: var(--navy);
+}
+.navlinks .work-dropdown a:first-child {
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 4px;
+}
+.navlinks .work-dropdown a:focus-visible {
+    background: #F7F7F4;
+    outline-offset: -2px;
+}
+@media (max-width: 760px) {
+    .work-menu {
+        width: 100%;
+    }
+    .work-dropdown {
+        min-width: 0;
+        width: 100%;
+    }
+    .navlinks .work-dropdown a {
+        min-height: 44px;
+        padding: 10px 12px;
+    }
+}
+
+html.studio-direct-anchor { scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) {
+    .work-menu-toggle span { transition: none; }
+}
+/* AVCI STUDIO — WHY CHOOSE US BACKGROUND */
+
+#why-us {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at bottom left,
+            rgba(198, 167, 107, 0.10),
+            transparent 55%
+        ),
+        #414449;
+}
+
+#why-us::before {
+    content: "";
+    position: absolute;
+
+    width: 550px;
+    height: 700px;
+
+    top: -180px;
+    right: -140px;
+
+    transform: rotate(-25deg);
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    box-shadow:
+        0 0 0 40px rgba(255, 255, 255, 0.025),
+        0 0 0 41px rgba(255, 255, 255, 0.08),
+        0 0 0 80px rgba(255, 255, 255, 0.015),
+        0 0 0 81px rgba(255, 255, 255, 0.06);
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Keep text and photography above the pattern */
+
+#why-us .why-us-inner {
+    position: relative;
+    z-index: 1;
+}
+
+/* Mobile refinement */
+
+@media (max-width: 760px) {
+    #why-us::before {
+        width: 350px;
+        height: 500px;
+        right: -200px;
+        opacity: 0.6;
+    }
+}
+/* PORTFOLIO AUTOPLAY BUTTON */
+
+.reel-autoplay {
+    border: none;
+    background: transparent;
+    color: #002147;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 8px;
+    min-height: 44px;
+    transition: color 0.25s ease;
+}
+
+.reel-autoplay:hover {
+    color: #C6A76B;
+}
+/* AVCI STUDIO — SMALLER PREMIUM INTRO LOGO */
+
+.avci-intro-logo {
+    width: clamp(150px, 16vw, 210px);
+    max-width: 210px;
+    height: auto;
+}
+
+/* Smaller gold camera frame */
+
+#avciIntro::before {
+    width: clamp(210px, 23vw, 285px);
+    height: clamp(80px, 9vw, 115px);
+
+    background-size:
+        14px 1px, 1px 14px,
+        14px 1px, 1px 14px,
+        14px 1px, 1px 14px,
+        14px 1px, 1px 14px;
+}
+/* Remove camera frame from loading screen */
+
+#avciIntro::before {
+    display: none;
+}
+/* CONTINUOUS PORTFOLIO MOVEMENT */
+
+.portfolio-track.is-continuous {
+    /* Native free scrolling during a gesture; settle once after momentum ends. */
+    scroll-snap-type: none;
+    scroll-behavior: auto !important;
+    touch-action: pan-x pan-y pinch-zoom;
+    overflow-anchor: none;
+}
+
+.portfolio-track.is-continuous .portfolio-slide {
+    scroll-snap-align: none;
+}
+/* Prevent large photo layers from scaling underneath a moving pointer. */
+.portfolio-track.is-continuous .slot-photo,
+.portfolio-track.is-continuous .media:hover > img {
+    transform: none;
+    transition: none;
+}
+
+.portfolio-track.is-continuous .slide-caption {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none;
+}
+
+/* AVCI STUDIO — GALLERY CONTROL BAR */
+.reel-bottom {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 20px;
+}
+.reel-bottom .reel-controls {
+    margin-left: 0;
+    gap: 12px;
+}
+.reel-bottom .reel-progress {
+    flex: 1;
+    min-width: 0;
+}
+@media (max-width: 760px) {
+    .reel-bottom {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .reel-bottom .reel-progress {
+        width: 100%;
+        flex: none;
+        height: 1px;
+    }
+    .reel-bottom .reel-controls {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
+/* INSTAGRAM SECTION DIVIDER */
+
+.instagram-section {
+    border-top: 1px solid rgba(0, 33, 71, 0.15);
+}
+/* AVCI STUDIO — CINEMATIC SERVICES */
+
+#services {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background: linear-gradient(
+        120deg,
+        #00152e,
+        #002147 55%,
+        #123b63
+    );
+}
+
+/* Oversized lens-inspired pattern */
+
+#services::before {
+    display: block;
+    content: "";
+    position: absolute;
+    inset: auto -260px -380px auto;
+
+    width: 850px;
+    height: 850px;
+    border-radius: 50%;
+
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    box-shadow:
+        0 0 0 45px rgba(255, 255, 255, 0.025),
+        0 0 0 90px rgba(255, 255, 255, 0.025),
+        0 0 0 135px rgba(255, 255, 255, 0.025);
+
+    -webkit-mask-image: none;
+    mask-image: none;
+
+    opacity: 1;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Spacing between services */
+
+#services .service-list {
+    gap: 14px 30px;
+}
+
+/* Translucent service panels */
+
+#services .service:not(.service-featured) {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    padding: 28px 20px;
+
+    transition:
+        background 0.35s ease,
+        border-color 0.35s ease;
+}
+
+/* Featured Events panel */
+
+#services .service-featured {
+    background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #F7F7F4 60%,
+        #DCE7F2
+    );
+
+    border-top: 3px solid #C6A76B;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Premium hover effect */
+
+@media (hover: hover) {
+    #services .service:not(.service-featured):hover {
+        background: rgba(255, 255, 255, 0.09);
+        border-color: rgba(198, 167, 107, 0.65);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+    #services::before {
+        width: 500px;
+        height: 500px;
+        right: -300px;
+        bottom: -150px;
+    }
+
+    #services .service-list {
+        gap: 12px;
+    }
+}
+/* SELECTED WORK — CLEAN BACKGROUND */
+
+#work::before {
+    display: none;
+}
+
+#work {
+    background: linear-gradient(
+        135deg,
+        #FFFFFF 30%,
+        #F0F3F7 100%
+    );
+}
+/* SERVICES — CINEMATIC PHOTO BACKGROUND */
+
+#services::before {
+    display: none;
+}
+
+#services {
+    background:
+        linear-gradient(
+            110deg,
+            rgba(0, 21, 46, 0.97),
+            rgba(0, 33, 71, 0.78)
+        ),
+        url("assets/photos/web-travel-phillip-island.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+/* Remove corporate-style boxes */
+
+#services .service:not(.service-featured) {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#services .service:not(.service-featured) p {
+    color: #D8E5F2;
+}
+
+#services .service:not(.service-featured):hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* Clean featured Events panel */
+
+#services .service-featured {
+    background: #F7F7F4;
+    box-shadow: none;
+}
+/* SERVICES — ENHANCED NIGHT SKY */
+
+#services {
+    background:
+        linear-gradient(
+            110deg,
+            rgba(0, 21, 46, 0.85),
+            rgba(0, 33, 71, 0.60)
+        ),
+        url("assets/photos/web-travel-phillip-island.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+/* SERVICES — PHOTOGRAPHY CREDIT */
+
+#services .services-photo-credit {
+    margin: 30px auto 0;
+    text-align: right;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.8);
+}
+/* AVCI STUDIO — EXPANDABLE SERVICE PACKAGES */
+
+#services .service-packages {
+    grid-column: 1 / -1;
+    width: 100%;
+    color: #FFFFFF;
+}
+
+#services .service-featured .service-packages {
+    color: #002147;
+}
+
+/* Explore packages button */
+
+#services .service-packages summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    min-height: 44px;
+    padding: 12px 0;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.3s ease;
+}
+
+#services .service-featured summary {
+    border-top-color: rgba(0, 33, 71, 0.15);
+}
+
+#services .service-packages summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Plus and minus icons */
+
+#services .service-packages summary::after {
+    content: "+";
+    font-size: 22px;
+    font-weight: 400;
+    color: #C6A76B;
+}
+
+#services .service-packages[open] summary::after {
+    content: "−";
+}
+
+#services .service-packages summary:hover {
+    color: #C6A76B;
+}
+
+/* Package information */
+
+#services .package-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#services .package-list li {
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+#services .service-featured .package-list li {
+    border-bottom-color: rgba(0, 33, 71, 0.12);
+}
+
+#services .package-list strong {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+#services .service .package-list p {
+    color: inherit;
+    opacity: 0.85;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 6px;
+}
+
+/* Smooth opening animation */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    #services .service-packages[open] .package-list {
+        animation: packageFade 0.4s ease both;
+    }
+
+    @keyframes packageFade {
+        from {
+            opacity: 0;
+            transform: translateY(-6px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+
+        #services .service-packages {
+            interpolate-size: allow-keywords;
+        }
+
+        #services .service-packages::details-content {
+            block-size: 0;
+            overflow: hidden;
+            transition:
+                block-size 0.35s ease,
+                content-visibility 0.35s allow-discrete;
+        }
+
+        #services .service-packages[open]::details-content {
+            block-size: auto;
+        }
+    }
+}
+
+/* Personalised proposal note */
+
+#services .packages-note {
+    text-align: center;
+    max-width: 700px;
+    margin: 45px auto 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #D8E5F2;
+}
+
+/* AVCI STUDIO — BALANCED SERVICE GRID */
+#services .service-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(18px, 2.4vw, 36px);
+    align-items: stretch;
+}
+
+#services .service,
+#services .service-featured {
+    grid-row: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 14px;
+    min-height: 0;
+    padding: clamp(22px, 2.8vw, 38px);
+}
+
+#services .service-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    align-items: baseline;
+    column-gap: 12px;
+    row-gap: 10px;
+    min-height: 110px;
+}
+
+#services .service .service-intro h3 {
+    grid-column: 1;
+    font-size: clamp(28px, 3vw, 42px);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+}
+
+#services .service .service-intro p:not(.eyebrow) {
+    grid-column: 1 / -1;
+    max-width: none;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+#services .service-featured .service-intro .eyebrow {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    text-align: right;
+    margin: 0;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+}
+
+#services .service-packages {
+    width: 100%;
+}
+
+#services .service-packages summary {
+    padding-block: 10px;
+    font-size: 14px;
+}
+
+#services .package-list li {
+    min-height: 86px;
+    padding: 13px 0;
+}
+
+#services .package-list strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+#services .service .package-list p,
+#services .service-featured .package-list p:not(.eyebrow) {
+    max-width: none;
+    font-size: 13px;
+    line-height: 1.55;
+    margin-top: 5px;
+}
+
+#services .service .enquire {
+    align-self: flex-start;
+    margin-top: auto;
+    min-height: 44px;
+}
+
+#services .service-featured summary:hover {
+    color: #002147;
+}
+
+#services .service-packages summary:focus-visible {
+    outline-offset: 4px;
+}
+
+@media (max-width: 850px) {
+    #services .service-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    #services .service-intro {
+        min-height: 0;
+    }
+
+    #services .package-list li {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 420px) {
+    #services .service,
+    #services .service-featured {
+        padding: 20px 16px;
+    }
+    #services .service-featured .service-intro {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    #services .service-featured .service-intro .eyebrow {
+        grid-column: 1;
+        grid-row: 1;
+        text-align: left;
+    }
+    #services .service-featured .service-intro h3 {
+        grid-row: 2;
+    }
+}
+
+
+/* AVCI STUDIO — SERVICE PACKAGE WINDOW */
+#services .service-packages[hidden],
+#services .package-trigger[hidden] {
+    display: none;
+}
+
+#services .service-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#services .service-featured .service-actions {
+    border-top-color: rgba(0, 33, 71, 0.15);
+}
+
+#services .service-actions .enquire {
+    margin: 0;
+    align-self: center;
+}
+
+#services .package-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    transition: color 0.25s ease;
+}
+
+#services .service-featured .package-trigger {
+    color: #002147;
+}
+
+#services .package-trigger span {
+    color: #C6A76B;
+    transition: transform 0.25s ease;
+}
+
+#services .package-trigger:hover span {
+    transform: translate(3px, -3px);
+}
+
+/* A native modal stays independent of the service grid. */
+html.package-dialog-open {
+    overflow: hidden;
+}
+
+.package-dialog {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: transparent;
+    color: #15171B;
+    border: 0;
+}
+
+.package-dialog[open] {
+    display: grid;
+    place-items: center;
+}
+
+.package-dialog:not([open]) {
+    display: none;
+}
+
+.package-dialog::backdrop {
+    background: rgba(0, 15, 35, 0.78);
+}
+
+.package-dialog-content {
+    width: min(880px, calc(100% - 40px));
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    padding: clamp(24px, 4.5vw, 52px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: #F7F7F4;
+    border-top: 3px solid #C6A76B;
+    box-shadow: 0 24px 65px rgba(0, 21, 46, 0.25);
+}
+
+/* Avoid backdrop blending/repainting on every pointer movement. */
+.package-dialog .studio-pointer {
+    mix-blend-mode: normal;
+    will-change: transform;
+}
+
+.package-dialog .studio-pointer.is-over-panel::before {
+    border-color: #002147;
+}
+
+.package-dialog .studio-pointer.is-over-panel::after {
+    background: #002147;
+}
+
+.package-dialog-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 34px;
+}
+
+.package-dialog-heading h2 {
+    color: #002147;
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+}
+
+.package-dialog-close {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(0, 33, 71, 0.18);
+    border-radius: 50%;
+    color: #002147;
+    background: transparent;
+    font: 27px/1 var(--sans);
+}
+
+.package-dialog-close:hover {
+    background: #E9EEF2;
+}
+
+.package-dialog-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 24px;
+}
+
+.package-dialog-list li {
+    min-width: 0;
+    border-top: 1px solid rgba(0, 33, 71, 0.22);
+    padding-top: 19px;
+}
+
+.package-dialog-list strong {
+    display: block;
+    color: #002147;
+    font-size: 20px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.package-dialog-list p {
+    color: #454C54;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.package-dialog-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 38px;
+    padding-top: 23px;
+    border-top: 1px solid rgba(0, 33, 71, 0.18);
+}
+
+.package-dialog-footer p {
+    max-width: 35ch;
+    color: #454C54;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.package-dialog-enquire {
+    min-height: 48px;
+    padding: 14px 18px;
+    border: 1px solid #002147;
+    background: #002147;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.package-dialog-enquire span {
+    margin-left: 6px;
+    color: #C6A76B;
+}
+
+.package-dialog-enquire:hover {
+    background: #123B63;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .package-dialog[open] .package-dialog-content {
+        animation: packageWindowIn 0.25s ease both;
+    }
+    @keyframes packageWindowIn {
+        /* No transform on the dialog: the fixed cursor uses viewport coordinates. */
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+}
+
+@media (max-width: 680px) {
+    .package-dialog-content {
+        width: calc(100% - 24px);
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+    }
+    .package-dialog-heading {
+        margin-bottom: 23px;
+    }
+    .package-dialog-list {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .package-dialog-list li {
+        padding-top: 16px;
+    }
+    .package-dialog-footer {
+        flex-direction: column;
+        align-items: stretch;
+        margin-top: 25px;
+        gap: 14px;
+    }
+    .package-dialog-enquire {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #services .package-trigger,
+    #services .package-trigger span {
+        transition: none;
+    }
+}
+
+
+/* WHY CHOOSE US — EDITORIAL TYPOGRAPHY */
+#why-us .why-us-copy {
+    border-left: none;
+    padding-left: 0;
+}
+
+#why-us .why-us-lead {
+    font-size: clamp(19px, 1.7vw, 24px);
+    line-height: 1.6;
+    color: #F7F7F4;
+    font-weight: 500;
+}
+
+#why-us .why-us-quote {
+    margin: 32px 0;
+    padding: 5px 0 5px 24px;
+    border-left: 2px solid #C6A76B;
+    font-size: clamp(27px, 3vw, 44px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    color: #F7F7F4;
+}
+
+#why-us .why-us-quote em {
+    color: #E3CFA7;
+    font-weight: 400;
+}
+
+@media (max-width: 760px) {
+    #why-us .why-us-quote {
+        font-size: 30px;
+        padding-left: 18px;
+    }
+}
+/* SERVICES — FEATURED PHOTOGRAPHY CREDIT */
+
+#services .services-photo-credit {
+    margin-top: 40px;
+    text-align: right;
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+#services .services-photo-credit strong {
+    display: block;
+    margin-top: 5px;
+    font-size: 17px;
+    font-weight: 500;
+    color: #E3CFA7;
+}
+/* AVCI STUDIO — SUBTLE SERVICE PANEL DEPTH */
+
+#services .service:not(.service-featured) {
+    background: rgba(0, 21, 46, 0.30);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.12);
+
+    border-radius: 3px;
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Featured Events panel */
+
+#services .service-featured {
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+    border-radius: 3px;
+}
+
+/* Subtle hover effect */
+
+@media (hover: hover) {
+
+    #services .service:not(.service-featured):hover {
+        background: rgba(0, 21, 46, 0.45);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.20);
+    }
+
+}
+
+/* Conversion-focused additions — keep the existing editorial identity. */
+#home .hero h1 {
+  max-width: 980px;
+  font-size: clamp(44px,5.3vw,82px);
+  line-height: 1.05;
+  margin-bottom: 24px;
+}
+#home .hero h1 em {
+  font-size: .85em;
+  font-style: normal;
+  letter-spacing: -.045em;
+}
+#home .hero-sub { max-width: 48ch; line-height: 1.6; }
+#home .hero-actions { flex-wrap: wrap; gap: 18px 28px; align-items: center; }
+.hero-enquiry, .portfolio-enquiry {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 22px;
+  min-height: 50px;
+  background: var(--navy);
+  color: #fff;
+  border: 1px solid transparent;
+  font: 500 15px/1.4 var(--sans);
+  transition: background .2s, color .2s, border-color .2s;
+}
+#home .hero-enquiry {
+  background: #F7F7F4;
+  color: var(--navy);
+  border-color: #F7F7F4;
+}
+#home .hero-enquiry:hover { background: #fff0; color: #fff; }
+#home .hero-enquiry:focus-visible { outline-color: #fff; }
+.portfolio-enquiry:hover { background: #F7F7F4; color: var(--navy); border-color: var(--navy); }
+.proof-band { background: var(--navy); border-block: 1px solid #ffffff1a; color: #fff; }
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 0;
+  padding-block: clamp(28px,3vw,48px);
+}
+.proof-item { display: flex; flex-direction: column; gap: 8px; padding-inline: clamp(14px,2.4vw,38px); }
+.proof-item:first-child { padding-left: 0; }
+.proof-item:last-child { padding-right: 0; }
+.proof-item + .proof-item { border-left: 1px solid #ffffff30; }
+.proof-item strong { color: #fff; font-size: clamp(17px,1.55vw,25px); font-weight: 600; line-height: 1.2; letter-spacing: -.025em; }
+.proof-item span { color: #d3e0ee; font: 400 13px/1.5 var(--sans); }
+/* Cool blue transition between the dark services section and warm founder section. */
+#process {
+  background: linear-gradient(115deg, #E4EDF5 0%, #CEDDE9 100%);
+  border-top: 1px solid #C4D3DF;
+  border-bottom: 1px solid #C4D3DF;
+}
+.process-heading { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; }
+.process-heading .eyebrow { color: #425C73; margin-bottom: 14px; }
+.process-heading h2 { font-size: clamp(34px,4.1vw,66px); max-width: 24ch; }
+.process-link, .portfolio-package-link, .contact-direct a {
+  color: var(--navy);
+  font: 500 14px/1.5 var(--sans);
+  border-bottom: 1px solid #C6A76B;
+  padding-block: 6px;
+  width: fit-content;
+}
+.process-link:hover, .portfolio-package-link:hover, .contact-direct a:hover { border-color: currentColor; }
+.process-steps, .portfolio-offer-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(20px,3vw,44px);
+  padding: 0;
+  margin: clamp(28px,4vw,56px) 0 0;
+  list-style: none;
+}
+.portfolio-offer-grid article { border-top: 1px solid #C6A76B; padding-top: 22px; }
+#process .process-steps { gap: clamp(12px, 1.7vw, 24px); }
+#process .process-steps li {
+  background: rgba(255,255,255,.65);
+  border: 1px solid rgba(255,255,255,.85);
+  border-top: 2px solid var(--gold);
+  padding: clamp(24px,2.7vw,40px);
+  box-shadow: 0 8px 24px rgba(0,33,71,.05);
+}
+#process .process-steps p { color: #40556A; }
+#process .process-link {
+  background: var(--navy);
+  color: #fff;
+  padding: 13px 18px;
+  border: 1px solid var(--navy);
+}
+#process .process-link:hover { background: transparent; color: var(--navy); }
+.process-steps h3, .portfolio-offer-grid h3 { font-size: clamp(22px,2.1vw,32px); margin-bottom: 12px; line-height: 1.15; }
+.process-steps p, .portfolio-offer-grid p { color: var(--muted); font: 400 15px/1.7 var(--sans); max-width: 46ch; }
+.contact-direct { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 28px; }
+.contact-direct p { color: var(--muted); font: 400 14px/1.5 var(--sans); }
+.contact-direct a { overflow-wrap: anywhere; }
+.portfolio-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 28px; }
+.portfolio-intro h1 { max-width: 19ch; font-size: clamp(37px,5.6vw,88px); }
+.portfolio-offer { padding-bottom: clamp(48px,7vw,100px); }
+.portfolio-offer h2 { font-size: clamp(30px,4vw,58px); }
+@media (max-width: 600px) {
+  .proof-grid { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .proof-grid .proof-item { padding: 16px 0; border-left: 0; }
+  .proof-grid .proof-item:first-child { padding-top: 0; }
+  .proof-grid .proof-item:last-child { padding-bottom: 0; }
+  .proof-grid .proof-item + .proof-item { border-top: 1px solid #ffffff30; }
+}
+@media (max-width: 760px) {
+  #home .hero h1 { font-size: clamp(35px,9.5vw,56px); margin-bottom: 18px; }
+  #home .hero h1 em { font-size: .82em; }
+  #home .hero-actions { gap: 12px 20px; margin-top: 24px; }
+  .hero-enquiry, .portfolio-enquiry { font-size: 14px; padding: 13px 16px; }
+  .proof-grid { padding-block: 24px; }
+  .proof-item { padding-inline: 14px; gap: 6px; }
+  .proof-item strong { font-size: 17px; }
+  .proof-item span { font-size: 12px; }
+  .process-steps, .portfolio-offer-grid { grid-template-columns: 1fr; gap: 24px; }
+  .process-steps li, .portfolio-offer-grid article { padding-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-enquiry, .portfolio-enquiry { transition: none; }
+}
+
+
+/* Show photographs in their original proportions on the portfolio pages. */
+.portfolio-project img { height: auto; object-fit: contain; }
+.portfolio-project { break-inside: avoid; }
+/* Travel — Instagram features, separate from the photography gallery. */
+.travel-feature-link {
+    color: var(--navy);
+    text-decoration: underline;
+    text-decoration-color: var(--gold, #C6A76B);
+    text-underline-offset: 4px;
+}
+.travel-feature-link:hover { text-decoration-color: currentColor; }
+.portfolio-feature-credit .travel-feature-link { display: inline-block; margin-left: 8px; }
+.travel-features {
+    background: #0b1d32;
+    color: #e4eaf0;
+    border-block: 1px solid #193047;
+    padding-block: clamp(42px, 5vw, 76px);
+    margin-bottom: clamp(48px, 7vw, 100px);
+}
+.travel-features-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 18px 48px;
+    margin-bottom: clamp(30px, 4vw, 52px);
+}
+.travel-features-heading h2 {
+    font-size: clamp(32px, 4vw, 58px);
+    line-height: 1.05;
+    color: #f7f8f9;
+}
+.travel-features-heading p {
+    max-width: 42ch;
+    color: #becbd8;
+    font: 400 15px/1.6 var(--sans);
+}
+.travel-features-grid { display: grid; gap: clamp(28px, 4vw, 58px); }
+.feature-spread {
+    display: grid;
+    align-items: start;
+    gap: clamp(16px, 2.6vw, 40px);
+    border-top: 1px solid #ffffff30;
+    padding-top: clamp(22px, 3vw, 42px);
+}
+.feature-spread--dubai {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.6fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "original heading" "original stories";
+    column-gap: clamp(28px, 5vw, 76px);
+    row-gap: 24px;
+}
+.feature-original { grid-area: original; min-width: 0; margin: 0; }
+.feature-original img { width: 100%; height: auto; display: block; background: #101f2e; }
+.feature-original figcaption { margin-top: 10px; color: #bdcad7; font: 400 12px/1.5 var(--sans); }
+.feature-spread-heading { grid-area: heading; min-width: 0; }
+.feature-spread-heading .eyebrow {
+    font-size: 10px;
+    letter-spacing: .15em;
+    color: #d6bd8a;
+    margin-bottom: 12px;
+}
+.feature-spread-heading h3 {
+    font-size: clamp(27px, 3.3vw, 48px);
+    line-height: 1.08;
+    color: #fff;
+}
+.feature-spread-heading > p:last-child { color: #c9d5e0; font: 400 14px/1.6 var(--sans); margin-top: 10px; }
+.feature-stories {
+    grid-area: stories;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(10px, 1.6vw, 24px);
+    align-items: start;
+}
+.travel-feature { min-width: 0; margin: 0; }
+.travel-feature-image {
+    display: grid;
+    place-items: center;
+    position: relative;
+    background: #102338;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border: 1px solid #a7c4e642;
+    transition: border-color .25s ease;
+}
+.travel-feature-image img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.feature-expand {
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid #ffffff65;
+    background: #0b1d32d9;
+    color: #fff;
+    font: 400 16px/1 var(--sans);
+    transition: background .2s, color .2s;
+}
+.travel-feature-image:hover, .travel-feature-image:focus-visible { border-color: #d6bd8a; }
+.travel-feature-image:hover .feature-expand, .travel-feature-image:focus-visible .feature-expand {
+    background: #f5f4ee;
+    color: #0b1d32;
+}
+.travel-feature figcaption {
+    padding-top: 10px;
+    color: #f5f7f8;
+    font: 500 13px/1.35 var(--sans);
+    overflow-wrap: anywhere;
+}
+.travel-feature figcaption span {
+    display: block;
+    font-weight: 400;
+    font-size: 11px;
+    color: #bdcad7;
+    margin-top: 4px;
+}
+.feature-spread--island {
+    grid-template-columns: minmax(0,1.15fr) minmax(0,.8fr) minmax(0,.46fr);
+    grid-template-areas: "original heading stories";
+    align-items: center;
+}
+.feature-spread--island .feature-original img {
+    aspect-ratio: 16 / 11;
+    object-fit: cover;
+    object-position: center 65%;
+}
+.feature-spread--island .feature-stories { grid-template-columns: minmax(0, 1fr); }
+.travel-features a:focus-visible { outline-color: #d6bd8a; }
+@media (min-width: 1500px) {
+    .feature-spread--dubai { grid-template-columns: minmax(0, .85fr) minmax(0, 1.45fr); }
+}
+@media (max-width: 900px) {
+    .feature-spread--dubai { grid-template-columns: minmax(0, .85fr) minmax(0, 1.45fr); gap: 18px 24px; }
+    .feature-spread--island { grid-template-columns: minmax(0, 1fr) minmax(0,.75fr); grid-template-areas: "heading heading" "original stories"; }
+    .feature-spread--island .feature-original img { aspect-ratio: 4/5; object-position: center 70%; }
+    .feature-spread--island .feature-stories { max-width: 190px; justify-self: end; }
+}
+@media (max-width: 650px) {
+    .travel-features-heading { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .portfolio-feature-credit .travel-feature-link { margin-left: 0; }
+    .feature-spread--dubai { grid-template-columns: minmax(0,1fr); grid-template-areas: "heading" "original" "stories"; gap: 18px; }
+    .feature-spread--dubai .feature-original { max-width: 380px; }
+    .feature-spread--island { grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: 20px 12px; align-items: start; }
+    .feature-spread--island .feature-original img { aspect-ratio: 2/3; object-fit: contain; }
+    .feature-stories { gap: 8px; }
+    .travel-feature figcaption { font-size: 12px; }
+    .travel-feature figcaption span { font-size: 10px; }
+    .feature-expand { width: 25px; height: 25px; bottom: 4px; right: 4px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .travel-feature-image, .feature-expand { transition: none; }
+}
+
+/* Photography & film — portfolio headers and homepage showreel. */
+.portfolio-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    align-items: center;
+    gap: clamp(28px, 4.5vw, 72px);
+}
+.portfolio-intro-copy { min-width: 0; }
+.portfolio-intro h1 {
+    max-width: none;
+    font-size: clamp(36px, 4.15vw, 66px);
+    line-height: 1.08;
+    overflow-wrap: normal;
+}
+.portfolio-intro h1 span { display: block; }
+.film-preview {
+    width: 100%;
+    min-width: 0;
+    max-width: 520px;
+    justify-self: end;
+    align-self: center;
+}
+.film-preview-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #091d32;
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0, 33, 71, .12);
+    isolation: isolate;
+}
+.film-preview-frame > img,
+.film-preview-frame > iframe {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+.film-preview-frame > img { object-fit: cover; object-position: 50% 50%; }
+.film-preview-travel > img { object-position: 50% 55%; }
+.film-preview-commercial > img { object-position: 50% 61%; }
+.film-preview-frame > iframe { cursor: auto !important; }
+.film-preview-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at center, rgba(3, 12, 22, .12) 0%, rgba(3, 12, 22, .38) 100%),
+        linear-gradient(150deg, rgba(4, 12, 22, .35), rgba(4, 12, 22, .56));
+    color: #faf9f6;
+}
+.film-preview-placeholder span {
+    font: 500 clamp(13px, 1.4vw, 18px)/1.4 var(--sans);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .3);
+}
+.film-preview-placeholder span::before {
+    content: "";
+    display: block;
+    width: 30px;
+    height: 1px;
+    margin: 0 auto 14px;
+    background: var(--gold, #C6A76B);
+}
+.film-preview figcaption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    padding-top: 12px;
+    color: var(--navy);
+    font: 600 13px/1.45 var(--sans);
+}
+.film-preview figcaption a {
+    font-weight: 400;
+    text-decoration: underline;
+    text-decoration-color: var(--gold, #C6A76B);
+    text-underline-offset: 4px;
+}
+#work .work-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 36%);
+    align-items: center;
+    gap: clamp(24px, 4vw, 56px);
+}
+#work .work-heading-copy h2 { width: auto; white-space: normal; }
+#work .work-heading-copy p { margin-top: 12px; font: 400 16px/1.5 var(--sans); }
+.film-preview-showreel { max-width: 420px; }
+@media (max-width: 850px) {
+    .portfolio-intro { grid-template-columns: minmax(0, 1fr); gap: 25px; }
+    .portfolio-intro h1 { font-size: clamp(35px, 6.4vw, 53px); }
+    .portfolio-intro .film-preview { justify-self: start; }
+}
+@media (max-width: 760px) {
+    #work .work-head { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    #work .film-preview { justify-self: start; }
+    #work .work-heading-copy p { margin-top: 8px; }
+}
+
+/* Melbourne local time — an understated editorial detail in the header. */
+.studio-clock {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex: 0 0 auto;
+    gap: 9px;
+    order: 2;
+    color: #002147;
+    white-space: nowrap;
+}
+.studio-clock[hidden] { display: none; }
+.studio-clock-city {
+    font: 500 11px/1.3 var(--sans);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.studio-clock-time {
+    font: 500 14px/1.3 ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .025em;
+}
+#header .navlinks,
+.portfolio-page-header .portfolio-back { order: 1; }
+.portfolio-page-header .portfolio-back { margin-inline-start: auto; }
+@media (min-width: 761px) and (max-width: 1000px) {
+    header .navigation { gap: 16px; }
+    #header .navigation .brand { width: 145px; }
+    #header .navlinks { gap: clamp(13px, 2.15vw, 22px); }
+    .studio-clock { gap: 7px; }
+    .studio-clock-time { font-size: 13px; }
+}
+@media (max-width: 760px) {
+    header .navigation { gap: 12px; }
+    header .navigation .brand { width: clamp(105px, 33vw, 150px); }
+    .studio-clock { order: 1; }
+    #header .menu-toggle,
+    .portfolio-page-header .portfolio-back { order: 2; margin-inline-start: 0; }
+    #header .navlinks { order: 3; }
+    .portfolio-page-header .portfolio-back { font-size: 12px; }
+}
+@media (max-width: 520px) {
+    .studio-clock { flex-direction: column; align-items: center; gap: 2px; }
+    .studio-clock-city { font-size: 9px; letter-spacing: .13em; }
+    .studio-clock-time { font-size: 12px; }
+}
+@media (max-width: 360px) {
+    header .navigation { gap: 8px; }
+    header .navigation .brand { width: clamp(94px, 29vw, 116px); }
+    #header .menu-toggle { font-size: 14px; gap: 6px; }
+    .portfolio-page-header .portfolio-back { font-size: 11px; }
+}
+
+/* Client reviews and quote navigation */
+#header .navlinks .header-quote {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 18px;
+    background: var(--navy);
+    border: 1px solid var(--navy);
+    color: #fff;
+    font: 500 14px/1.2 var(--sans);
+    white-space: nowrap;
+    transition: background .2s, color .2s;
+}
+#header .navlinks .header-quote::after { display: none; }
+#header .navlinks .header-quote:hover {
+    background: #fff;
+    color: var(--navy);
+}
+.proof-feature-link {
+    text-decoration: underline;
+    text-decoration-color: var(--gold, #C6A76B);
+    text-underline-offset: 4px;
+}
+.proof-feature-link:hover { text-decoration-color: currentColor; }
+.proof-feature-link:focus-visible { outline-color: #C6A76B; }
+.client-reviews {
+    background: #f4f5f3;
+    color: var(--ink);
+    padding-block: clamp(54px, 7vw, 106px);
+}
+.client-reviews-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: clamp(28px, 4vw, 54px);
+}
+.client-reviews-heading h2 {
+    font-size: clamp(36px, 4.5vw, 70px);
+    max-width: 15ch;
+}
+.client-reviews-intro {
+    max-width: 300px;
+    font: 400 14px/1.65 var(--sans);
+    color: var(--muted);
+}
+.client-reviews-link {
+    display: inline-flex;
+    gap: 7px;
+    align-items: center;
+    margin-top: 12px;
+    font-weight: 500;
+    color: var(--navy);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.client-reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 1.8vw, 28px);
+}
+.client-review {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: clamp(22px, 2.6vw, 42px);
+    border: 1px solid #dfe3e5;
+    border-top: 2px solid var(--navy);
+    background: #fff;
+    box-shadow: 0 6px 24px rgba(0,33,71,.035);
+}
+.client-review-stars {
+    color: #9a741e;
+    font: 18px/1.2 var(--sans);
+    letter-spacing: 3px;
+}
+.client-review blockquote {
+    margin: 0 0 4px;
+    font: 400 clamp(14px, 1.15vw, 17px)/1.75 var(--sans);
+}
+.client-review blockquote p::before { content: "“"; }
+.client-review blockquote p::after { content: "”"; }
+.client-review figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #e5e8eb;
+    font: 400 12px/1.4 var(--sans);
+    color: var(--muted);
+}
+.client-review figcaption strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+    #header .navigation { gap: 12px; }
+    #header .navigation .brand { width: 135px; }
+    #header .navlinks { gap: clamp(10px, 1.5vw, 15px); }
+    #header .studio-clock { gap: 5px; }
+    #header .studio-clock-city { font-size: 10px; }
+    #header .studio-clock-time { font-size: 12px; }
+    #header .navlinks .header-quote { padding: 9px 12px; font-size: 13px; }
+}
+@media (max-width: 760px) {
+    #header .navlinks .header-quote { align-self: flex-start; }
+    .client-reviews-heading { flex-direction: column; align-items: flex-start; }
+    .client-reviews-grid { grid-template-columns: 1fr; }
+    .client-review { gap: 16px; }
+    .client-review blockquote { font-size: 15px; }
+}
+
+/* Shared champagne-gold scroll progress. */
+.portfolio-page-header::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--gold, #C6A76B);
+    transform: scaleX(var(--page-progress, 0));
+    transform-origin: left;
+    pointer-events: none;
+}
+
+
+/* AVCI STUDIO — seamless editorial spreads. Images are never stretched or cropped. */
+.portfolio-gallery.editorial-gallery {
+    --gallery-gap: clamp(15px, 1.85vw, 28px);
+    --gallery-caption-height: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gallery-gap);
+    padding-top: clamp(8px, 1.8vw, 24px);
+}
+.editorial-gallery .portfolio-spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--gallery-gap);
+    width: 100%;
+    min-width: 0;
+}
+.editorial-gallery .portfolio-project {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+.editorial-gallery .portfolio-project > a {
+    display: block;
+    background: #efefec;
+}
+.editorial-gallery .portfolio-project img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+.editorial-gallery .portfolio-project figcaption {
+    min-height: var(--gallery-caption-height);
+    padding-top: 7px;
+    margin: 0;
+    font: 400 clamp(11px,1.05vw,13px)/18px var(--sans);
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+.editorial-gallery .portfolio-empty { width: 100%; }
+
+@media (min-width: 761px) {
+    .editorial-gallery .portfolio-spread {
+        grid-template-columns: var(--spread-columns, minmax(0, 1fr));
+    }
+    .editorial-gallery .portfolio-spread--story > .portfolio-project:first-child {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+    }
+    .editorial-gallery .portfolio-spread--mosaic > .portfolio-project:first-child {
+        grid-column: 1;
+        grid-row: 1 / span 3;
+    }
+    .editorial-gallery .portfolio-spread--story > .portfolio-project:not(:first-child),
+    .editorial-gallery .portfolio-spread--mosaic > .portfolio-project:not(:first-child) {
+        grid-column: 2;
+    }
+    .editorial-gallery .portfolio-spread--single {
+        width: min(100%, 900px);
+        align-self: center;
+    }
+}
+@media (max-width: 760px) {
+    .portfolio-gallery.editorial-gallery {
+        --gallery-gap: 20px;
+        --gallery-caption-height: 26px;
+    }
+    .editorial-gallery .portfolio-spread {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .editorial-gallery .portfolio-project figcaption { font-size: 13px; }
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+    .editorial-gallery .portfolio-project > a:hover img { transform: none; }
+}
+
+/* AVCI STUDIO — quiet scroll motion, no translation, no stagger, no layout movement. */
+:is(#workTitle, #services .services-header h2, #processTitle, #reviewsTitle, #travelFeaturesTitle, #portfolioOfferTitle, #spotlightTitle, #faqTitle)::after {
+    content: "";
+    display: block;
+    width: 46px;
+    height: 2px;
+    margin-top: 12px;
+    background: var(--gold, #C6A76B);
+    transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .studio-scroll-soft {
+        transition: opacity .48s ease-out;
+    }
+    .studio-scroll-soft.studio-scroll-wait {
+        opacity: .74;
+        transition: none;
+    }
+    .studio-scroll-accent::after {
+        transform: scaleX(1);
+        transition: transform .68s cubic-bezier(.2,.7,.25,1);
+    }
+    .studio-scroll-accent.studio-scroll-wait::after {
+        transform: scaleX(0);
+        transition: none;
+    }
+    .studio-scroll-soft:focus-within {
+        opacity: 1;
+        transition: none;
+    }
+    .studio-scroll-accent:focus-within::after {
+        transform: scaleX(1);
+        transition: none;
+    }
+    @media (max-width: 760px) {
+        .studio-scroll-soft { transition-duration: .32s; }
+        .studio-scroll-soft.studio-scroll-wait { opacity: .84; }
+        .studio-scroll-accent::after { transition-duration: .45s; }
+    }
+}
+
+/* AVCI STUDIO — kinetic typography: a small spring, only on individual text. */
+@media (prefers-reduced-motion: no-preference) {
+    .studio-scroll-soft.studio-scroll-type {
+        translate: none;
+        transition:
+            opacity .48s ease-out,
+            translate .40s cubic-bezier(.22, 1.13, .42, 1),
+            transform .35s ease;
+    }
+    .studio-scroll-soft.studio-scroll-type.studio-scroll-wait {
+        translate: 0 10px;
+        transition: none;
+    }
+    .studio-scroll-type:focus-within {
+        opacity: 1;
+        translate: none;
+        transition: none;
+    }
+    @media (max-width: 760px) {
+        .studio-scroll-soft.studio-scroll-type {
+            transition:
+                opacity .32s ease-out,
+                translate .32s cubic-bezier(.22, 1.1, .42, 1),
+                transform .35s ease;
+        }
+        .studio-scroll-soft.studio-scroll-type.studio-scroll-wait {
+            translate: 0 7px;
+            transition: none;
+        }
+    }
+}
+
+/* AVCI STUDIO — compact featured-photography strip. */
+#featured-project { background: #eef1f3; padding-block: clamp(20px, 3vw, 40px); }
+.featured-project-inner {
+    display: grid;
+    grid-template-columns: clamp(150px, 16vw, 202px) minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: clamp(24px, 4vw, 60px);
+    background: linear-gradient(115deg, #0b1d32, #142e49);
+    color: #f5f7fa;
+    padding-right: clamp(22px, 4vw, 58px);
+}
+.featured-project-figure { min-width: 0; align-self: stretch; }
+.featured-project-figure a { display: block; height: 100%; min-height: 0; overflow: hidden; background: #102338; }
+.featured-project-figure img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    object-position: center 66%;
+}
+.featured-project-copy { min-width: 0; padding-block: 20px; }
+.featured-project-copy .eyebrow { color: #d6bd8a; margin-bottom: 9px; font-size: 10px; }
+.featured-project-copy h2 { color: #fff; font-size: clamp(27px, 3.1vw, 44px); line-height: 1.05; }
+#spotlightTitle::after { height: 1px; margin-top: 10px; width: 30px; }
+.featured-project-location { color: #d7e3ef; font: 500 13px/1.5 var(--sans); margin-top: 9px; }
+.featured-project-description {
+    color: #bfcddb;
+    font: 400 clamp(12px, 1.1vw, 14px)/1.55 var(--sans);
+    max-width: 47ch;
+    margin-top: 7px;
+}
+.featured-project-link, .studio-faq-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--navy);
+    font: 500 15px/1.4 var(--sans);
+    border-bottom: 1px solid var(--gold, #C6A76B);
+    padding-bottom: 6px;
+    margin-top: 24px;
+}
+.featured-project-link:hover, .studio-faq-link:hover { border-bottom-color: currentColor; }
+.featured-project-link { color: #f5f7fa; justify-self: end; white-space: nowrap; margin: 0; }
+.featured-project a:focus-visible { outline-color: #d6bd8a; outline-offset: -3px; }
+@media (max-width: 820px) {
+    .featured-project-inner {
+        grid-template-columns: clamp(110px, 26vw, 164px) minmax(0,1fr);
+        grid-template-rows: auto auto;
+        gap: 0 18px;
+        padding-right: 18px;
+    }
+    .featured-project-figure { grid-column: 1; grid-row: 1 / 3; }
+    .featured-project-copy { grid-column: 2; grid-row: 1; padding: 18px 0 10px; }
+    .featured-project-link { grid-column: 2; grid-row: 2; justify-self: start; margin-bottom: 18px; font-size: 13px; }
+}
+@media (max-width: 420px) {
+    .featured-project-inner { grid-template-columns: 100px minmax(0,1fr); gap: 0 14px; padding-right: 12px; }
+    .featured-project-copy h2 { font-size: 25px; }
+    .featured-project-copy .eyebrow { font-size: 9px; letter-spacing: .08em; }
+    .featured-project-description { font-size: 12px; }
+}
+
+/* Compact questions, native accessible disclosures; no JavaScript required. */
+.studio-faq {
+    background: #F7F7F4;
+}
+.studio-faq-inner {
+    display: grid;
+    grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+    gap: clamp(26px,6vw,100px);
+    align-items: start;
+}
+.studio-faq-heading h2 {
+    font-size: clamp(35px,4.6vw,66px);
+    line-height: 1.08;
+    max-width: 12ch;
+}
+.studio-faq-list {
+    border-top: 1px solid #D3D9DB;
+}
+.studio-faq-list details {
+    border-bottom: 1px solid #D3D9DB;
+}
+.studio-faq-list summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    color: var(--navy);
+    font: 500 clamp(15px,1.5vw,19px)/1.45 var(--sans);
+    padding: clamp(18px,2vw,26px) 0;
+    cursor: pointer;
+}
+.studio-faq-list summary::-webkit-details-marker { display: none; }
+.studio-faq-list summary::after {
+    content: "+";
+    flex: 0 0 auto;
+    font: 400 24px/1 var(--sans);
+    color: var(--navy);
+}
+.studio-faq-list details[open] summary::after { content: "−"; }
+.studio-faq-list details[open] summary { padding-bottom: 12px; }
+.studio-faq-answer {
+    padding: 0 28px 22px 0;
+    color: #4F5A65;
+    font: 400 15px/1.75 var(--sans);
+}
+.studio-faq-answer a {
+    color: var(--navy);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+@media (max-width: 760px) {
+    .studio-faq-inner { grid-template-columns: minmax(0,1fr); gap: 28px; }
+    .studio-faq-heading h2 { max-width: none; }
+    .studio-faq-link { margin-top: 16px; }
+    .studio-faq-answer { padding-right: 12px; }
+}
+
+/* Full-viewport photo viewer: original proportions, no forced crop and native modal focus. */
+html.photo-viewer-open { overflow: hidden; }
+.photo-viewer {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    border: 0;
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: clamp(14px,2.6vw,38px);
+    background: #15171B;
+    color: #F7F7F4;
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+.photo-viewer[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0,1fr);
+    gap: clamp(14px,2vw,28px);
+}
+.photo-viewer::backdrop { background: #15171B; }
+.photo-viewer-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-width: 0;
+    gap: 16px;
+}
+.photo-viewer-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 22px;
+    min-width: 0;
+}
+.photo-viewer-caption {
+    color: #F7F7F4;
+    font: 500 clamp(15px,1.5vw,20px)/1.4 var(--sans);
+}
+.photo-viewer-count {
+    color: #C6A76B;
+    font: 500 13px/1.5 var(--sans);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .08em;
+    white-space: nowrap;
+}
+.photo-viewer-stage {
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr) auto;
+    align-items: center;
+    min-height: 0;
+    min-width: 0;
+    gap: clamp(12px,2.3vw,32px);
+}
+.photo-viewer-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    touch-action: pan-y;
+}
+.photo-viewer-frame img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.photo-viewer-frame img[hidden], .photo-viewer-arrow[hidden], .photo-viewer-error[hidden] {
+    display: none;
+}
+.photo-viewer-close, .photo-viewer-arrow {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    border: 1px solid #FFFFFF55;
+    border-radius: 50%;
+    background: transparent;
+    color: #F7F7F4;
+    padding: 0;
+    font: 400 25px/1 var(--sans);
+}
+.photo-viewer-close { font-size: 30px; }
+.photo-viewer-close:hover, .photo-viewer-arrow:hover {
+    background: #F7F7F4;
+    color: #15171B;
+}
+.photo-viewer button:focus-visible, .photo-viewer a:focus-visible {
+    outline: 2px solid var(--gold, #C6A76B);
+    outline-offset: 4px;
+}
+.photo-viewer-error {
+    color: #F7F7F4;
+    font: 400 15px/1.6 var(--sans);
+    text-align: center;
+}
+.photo-viewer-error a { text-decoration: underline; }
+.photo-viewer .studio-pointer { mix-blend-mode: normal; will-change: transform; }
+.photo-viewer .studio-pointer::before { box-shadow: 0 0 0 1px #15171B80; }
+.photo-viewer .studio-pointer::after { box-shadow: 0 0 0 1px #15171B80; }
+@media (max-width: 640px) {
+    .photo-viewer[open] { gap: 12px; padding: 14px; }
+    .photo-viewer-stage {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: minmax(0,1fr) auto;
+        gap: 18px;
+    }
+    .photo-viewer-frame { grid-column: 1 / -1; grid-row: 1; }
+    .photo-viewer-prev { grid-column: 1; grid-row: 2; justify-self: start; }
+    .photo-viewer-next { grid-column: 2; grid-row: 2; justify-self: end; }
+    .photo-viewer-close, .photo-viewer-arrow { width: 46px; height: 46px; }
+}
+
+/* Page navigation — a real same-origin crossfade, never a curtain. */
+::view-transition { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition-group(root) { animation-duration: 300ms; animation-timing-function: ease-in-out; }
+    ::view-transition-old(root) { animation: avci-native-out 300ms ease-in-out both; mix-blend-mode: plus-lighter; }
+    ::view-transition-new(root) { animation: avci-native-in 300ms ease-in-out both; mix-blend-mode: plus-lighter; }
+    @keyframes avci-native-out { from { opacity: 1; } to { opacity: 0; } }
+    @keyframes avci-native-in { from { opacity: 0; } to { opacity: 1; } }
+    /* Fallback only on browsers without native cross-document transitions. */
+    html.avci-fade-out main { animation: avci-fade-out 140ms ease-in both; }
+    html.avci-fade-in main { animation: avci-fade-in 280ms ease-out; }
+    @keyframes avci-fade-out { from { opacity: 1; } to { opacity: .28; } }
+    @keyframes avci-fade-in { from { opacity: .28; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* A shorter first-visit logo reveal, not a page-navigation animation. */
+#avciIntro { clip-path: none; opacity: 1; transition: opacity .32s ease-out; }
+html.avci-intro-exit #avciIntro { clip-path: none; opacity: 0; pointer-events: none; }
+.avci-intro-logo { animation-duration: .38s; }
+html.avci-intro-exit .avci-intro-logo { animation-duration: .25s; }
+.hero-kicker { animation-duration: .45s; animation-delay: .02s; }
+.hero h1 { animation-duration: .55s; animation-delay: .06s; }
+.hero-sub { animation-duration: .45s; animation-delay: .12s; }
+.hero-actions { animation-duration: .45s; animation-delay: .18s; }
+@media (prefers-reduced-motion: no-preference) {
+    .studio-scroll-soft { transition-duration: .36s; }
+}
+
+/* Keep the dual-contrast cursor readable over dark modal backgrounds. */
+.photo-viewer .studio-pointer::after, .package-dialog .studio-pointer:not(.is-over-panel)::after { background: #f7f7f4; box-shadow: 0 0 0 1px #15171b99; }
+.studio-pointer.is-gallery::after { background: transparent; box-shadow: none; text-shadow: 0 0 2px #15171b; }
