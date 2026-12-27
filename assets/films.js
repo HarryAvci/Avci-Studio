@@ -58,7 +58,8 @@ const studioFilms = {
         watchLink.href = "https://www.youtube.com/watch?v=" + id;
         watchLink.target = "_blank";
         watchLink.rel = "noopener noreferrer";
-        watchLink.textContent = "Watch on YouTube ↗";
+        watchLink.textContent = "Watch on YouTube ";
+        watchLink.insertAdjacentHTML("beforeend", '<svg class="studio-arrow" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 20 20 4M12 4h8v8"/></svg>');
         frame.closest("figure")?.querySelector("figcaption")?.append(watchLink);
 
         configured.push({ frame, id });

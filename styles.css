@@ -5078,3 +5078,15 @@ html.avci-intro-exit .avci-intro-logo { animation-duration: .25s; }
 /* Keep the dual-contrast cursor readable over dark modal backgrounds. */
 .photo-viewer .studio-pointer::after, .package-dialog .studio-pointer:not(.is-over-panel)::after { background: #f7f7f4; box-shadow: 0 0 0 1px #15171b99; }
 .studio-pointer.is-gallery::after { background: transparent; box-shadow: none; text-shadow: 0 0 2px #15171b; }
+
+
+/* Draw arrows independently of device fonts (including iOS emoji fallback).
+   Existing link colours, spacing and hover effects remain inherited. */
+.studio-arrow {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    flex: 0 0 auto;
+    vertical-align: -.12em;
+    pointer-events: none;
+}

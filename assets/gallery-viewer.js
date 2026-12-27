@@ -17,12 +17,12 @@
             <button type="button" class="photo-viewer-close" aria-label="Close photo viewer" autofocus>×</button>
         </div>
         <div class="photo-viewer-stage">
-            <button class="photo-viewer-arrow photo-viewer-prev" type="button" aria-label="Previous photograph">←</button>
+            <button class="photo-viewer-arrow photo-viewer-prev" type="button" aria-label="Previous photograph"><svg class="studio-arrow" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
             <figure class="photo-viewer-frame">
                 <img alt="" draggable="false">
                 <p class="photo-viewer-error" hidden>Unable to load this photograph. <a target="_blank" rel="noopener noreferrer">Open original.</a></p>
             </figure>
-            <button class="photo-viewer-arrow photo-viewer-next" type="button" aria-label="Next photograph">→</button>
+            <button class="photo-viewer-arrow photo-viewer-next" type="button" aria-label="Next photograph"><svg class="studio-arrow" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
         </div>`;
     document.body.append(viewer);
 
