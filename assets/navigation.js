@@ -7,7 +7,12 @@
     const current = new URL(location.href);
     const directory = new URL('.', current).pathname;
     const portfolios = new Set(['events.html', 'travel.html', 'commercial.html', 'hospitality.html']);
-    const name = url => url.pathname === directory ? 'index.html' : url.pathname.slice(directory.length);
+    const name = url => {
+        if (url.pathname === directory) return 'index.html';
+        const page = url.pathname.slice(directory.length);
+        // Cloudflare may serve portfolio pages at extensionless URLs.
+        return portfolios.has(page + '.html') ? page + '.html' : page;
+    };
     function allowed(from, to) {
         if (!from || !to || [from, to].some(url => url.origin !== current.origin || new URL('.', url).pathname !== directory)) return false;
         return (name(from) === 'index.html' && portfolios.has(name(to))) ||

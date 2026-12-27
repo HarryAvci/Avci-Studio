@@ -1,0 +1,14 @@
+**/.git
+**/.gitignore
+**/.DS_Store
+**/Thumbs.db
+**/.vscode
+**/.env
+**/.env.*
+**/node_modules
+**/*.log
+/.assetsignore
+/wrangler.jsonc
+/README.md
+/preview.mjs
+/CNAME
