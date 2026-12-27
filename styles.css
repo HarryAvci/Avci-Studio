@@ -4166,6 +4166,17 @@ html.package-dialog-open {
 .contact-direct { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 28px; }
 .contact-direct p { color: var(--muted); font: 400 14px/1.5 var(--sans); }
 .contact-direct a { overflow-wrap: anywhere; }
+.enquiry-coming-soon {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--gold);
+  padding: clamp(24px, 4vw, 52px);
+  background: #fff;
+}
+.enquiry-coming-soon h3 { margin: 0 0 14px; color: var(--navy); font-size: clamp(25px, 3vw, 40px); line-height: 1.15; }
+.enquiry-coming-soon p { color: var(--muted); font-size: 17px; line-height: 1.7; max-width: 43ch; margin: 0 0 24px; }
+.enquiry-coming-soon-terms { display: inline-block; color: var(--navy); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+#contact form[hidden] { display: none; }
 .portfolio-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 28px; }
 .portfolio-intro h1 { max-width: 19ch; font-size: clamp(37px,5.6vw,88px); }
 .portfolio-offer { padding-bottom: clamp(48px,7vw,100px); }

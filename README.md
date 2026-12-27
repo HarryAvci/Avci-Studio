@@ -131,7 +131,7 @@ When we edit in the same accessible project folder, the changes will appear in V
 
 - Review the populated galleries and confirm permission to showcase client photos. Add hotel/interior photography as it becomes available, plus approved client testimonials, case studies and a showreel.
 - Confirm social links and the final terms.
-- The enquiry form is intentionally preview-only. Once the new Avci Studio email is ready, connect and test a real email/form service before publishing; never put API keys or passwords in frontend JavaScript or GitHub. The preview enquiry requires visitors to tick the terms and conditions checkbox and records that choice in the local draft. No enquiry or acceptance record is transmitted to Avci Studio until a real sending service is connected.
+- The enquiry form is hidden and inactive for launch; visitors see a coming-soon notice and can contact Avci Studio through Instagram or LinkedIn. Once the new email is ready, connect and test a real email/form service, then replace the notice and remove the form's `hidden` and `inert` attributes. Never put API keys or passwords in frontend JavaScript or GitHub. The preserved draft form does not transmit enquiries or acceptance records until a real sending service is connected.
 - Run a final browser/physical-device test after inserting real photos.
 - Arrange hosting and connect the domain only when ready. Then set up the final site URL, sitemap and Google Search Console, update the Google Business Profile website link, and configure any approved privacy-conscious analytics and enquiry conversion tracking.
 

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="styles.css?v=20261227-6">
+<link rel="stylesheet" href="styles.css?v=20261227-7">
 <noscript><style>@media(max-width:760px){.navigation{height:auto;min-height:72px;flex-wrap:wrap;padding-block:12px}.menu-toggle{display:none}.navlinks{display:flex;position:static;flex-direction:row;flex-wrap:wrap;padding:0;border:0;width:100%;gap:16px}.navlinks a{font-size:16px}}.reel-controls{display:none}.reel-tabs{display:none}.work-menu-toggle{display:none}.work-dropdown[hidden]{display:flex;position:static;flex-wrap:wrap;gap:12px;animation:none;padding:0;border:0;box-shadow:none;min-width:0}</style></noscript>
 </head>
 <body>
@@ -774,19 +774,24 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     </div>
   </section>
 
-  <!-- CONTACT / The current form prepares a local draft; it does not deliver email. -->
+  <!-- CONTACT / Online enquiry form is hidden until live email delivery is connected and tested. -->
   <section id="contact" tabindex="-1" class="section rule">
     <div class="wrap contact">
       <div class="contact-intro">
         <h2>Get in touch.</h2>
         <p class="lead">Tell us what you're planning. We'll tailor a proposal around your project.</p>
         <div class="contact-direct">
-          <p>Prefer to connect directly?</p>
+          <p>Connect with us directly:</p>
           <a href="https://www.instagram.com/avcistudio.global/" target="_blank" rel="noopener noreferrer">Instagram · @avcistudio.global <span aria-hidden="true">↗</span></a>
           <a href="https://www.linkedin.com/in/harryavci/" target="_blank" rel="noopener noreferrer">LinkedIn · Harry Avci <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <form id="form" method="post">
+      <div class="enquiry-coming-soon">
+        <h3>Online enquiries coming soon.</h3>
+        <p>We're getting our online enquiry form ready. In the meantime, reach out via Instagram or LinkedIn to discuss your project.</p>
+        <a class="enquiry-coming-soon-terms" href="#terms" data-open-terms>Booking terms &amp; conditions <span aria-hidden="true">↗</span></a>
+      </div>
+      <form id="form" method="post" hidden inert>
         <noscript><p class="note full">Enable JavaScript to prepare an enquiry draft, or connect via Instagram or LinkedIn.</p></noscript>
         <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
         <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
